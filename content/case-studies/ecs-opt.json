@@ -1,0 +1,233 @@
+{
+  "slug": "ecs-opt",
+  "category": "project",
+  "order": 7,
+  "title": "ECS-Opt",
+  "slugLine": "I built a pipeline that designs analogs of THC, docks them into the CB1 and CB2 cannabinoid receptors and ranks them for PBPK modelling and the bench.",
+  "tags": [
+    "Computational chemistry",
+    "Independent research"
+  ],
+  "hero": {
+    "image": null,
+    "figure": null
+  },
+  "role": {
+    "title": "Independent researcher and developer",
+    "sprint": "",
+    "summary": "I designed the method, wrote the software and ran the analysis myself, from the analog generator to the ranked list I hand to GastroPlus.",
+    "moves": [
+      "Built an AI-assisted pipeline that generated 123 THC analogs and **ranked 65 by CB1 and CB2 docking scores**",
+      "Benchmarked docking against five pharmacology controls and **ruled out receptor selectivity as a reliable ranking criterion**",
+      "Evaluated docking, lipophilicity, and predicted brain penetration to **prioritize seven candidates for GastroPlus modeling and experimental testing**"
+    ]
+  },
+  "demo": null,
+  "timeline": {
+    "research": "",
+    "goals": "",
+    "design": "",
+    "results": ""
+  },
+  "research": {
+    "problem": "I wanted analogs of ==Δ9-THC== that bind the CB1 and CB2 receptors at least as well, with **lower lipophilicity and lower predicted brain penetration**, and a short list of them ready for PBPK modelling in GastroPlus. Docking is cheap, but I had to find out first whether it can be trusted on these receptors.",
+    "stakeholders": [],
+    "painPoints": [],
+    "headlines": [
+      {
+        "figure": "5.7",
+        "headline": "THC’s own cLogP in my property profile, so I could not use a logP ≤ 5 gate: it would have deleted the scaffold I started from",
+        "source": "My ECS-Opt property profile"
+      },
+      {
+        "figure": "3.25 Å",
+        "headline": "resolution of the CB1 crystal structure (6KQI) I docked into, bound to the agonist CP55940",
+        "source": "RCSB Protein Data Bank"
+      },
+      {
+        "figure": "3.20 Å",
+        "headline": "resolution of the CB2 crystal structure (6KPC) I docked into, bound to AM11542, a HU-210 analogue",
+        "source": "RCSB Protein Data Bank"
+      }
+    ]
+  },
+  "goals": {
+    "rows": [
+      {
+        "goal": "Find THC analogs that bind CB1 and CB2",
+        "target": "Better than or equal to THC at both receptors",
+        "kpi": "Vina score as a difference from THC in the same receptor, read against a ±1 kcal/mol noise band"
+      },
+      {
+        "goal": "Lower the predicted brain penetration",
+        "target": "Less lipophilic and more polar than THC",
+        "kpi": "cLogP, TPSA and MolSoft’s brain-penetration score"
+      },
+      {
+        "goal": "Check that docking can be trusted",
+        "target": "Reproduce known pharmacology",
+        "kpi": "Co-crystal ligands redocked within 2 Å, and five literature checks on reference cannabinoids"
+      },
+      {
+        "goal": "Hand off a short list",
+        "target": "Ranked SMILES ready for GastroPlus",
+        "kpi": "Seven candidates prioritized"
+      }
+    ],
+    "insights": [
+      {
+        "insight": "Docking reproduced the poses",
+        "evidence": "Redocking the co-crystal ligands gave a top-pose RMSD of 0.8 Å at CB1 and 1.6 Å at CB2, inside my 2 Å gate."
+      },
+      {
+        "insight": "Docking did not reproduce known selectivity",
+        "evidence": "Three of my five checks passed: HU-210 beat THC, CBD was weaker, and rimonabant leaned toward CB1. JWH-133, about 200× CB2-selective in binding, showed no CB2 preference, and CP55940 docked about 1 kcal/mol worse than THC."
+      },
+      {
+        "insight": "Rank against THC, never on absolute scores",
+        "evidence": "Vina scores are not affinities and are off by 2–3 kcal/mol, so I measure every docking term as the difference from THC docked in the same receptor with the same settings."
+      },
+      {
+        "insight": "Selectivity is not a ranking criterion I could rely on",
+        "evidence": "Because docking failed the selectivity checks, I ruled receptor selectivity out as a ranking criterion and the report says so."
+      }
+    ],
+    "report": null,
+    "roadmap": [
+      {
+        "when": "Done",
+        "what": "Seven candidates prioritized from the ranked analogs"
+      },
+      {
+        "when": "Next",
+        "what": "GastroPlus modelling of those seven"
+      },
+      {
+        "when": "After that",
+        "what": "Experimental testing"
+      }
+    ]
+  },
+  "design": {
+    "lead": "I built ECS-Opt in Python as a pipeline that starts from Δ9-THC, designs analogs, profiles their drug-likeness, docks them into CB1 and CB2 with AutoDock Vina, scores them against THC and writes a ranked list of SMILES. It also runs in an agent mode, where a language model plans each step over the same toolbox.",
+    "blocks": [
+      {
+        "type": "steps",
+        "title": "How I run it",
+        "items": [
+          {
+            "title": "Validate the docking first",
+            "body": "Before any analog is docked, I redock each co-crystal ligand and dock the reference cannabinoids, to check that docking reproduces known pharmacology."
+          },
+          {
+            "title": "Generate analogs",
+            "body": "I edit THC at named sites: the phenol OH, the side chain, the C9 methyl, the gem-dimethyl, the ring and aryl positions and the ring oxygen. I never touch the two ring-fusion stereocentres, and I reject products that are valid but chemically unstable."
+          },
+          {
+            "title": "Profile and filter",
+            "body": "I profile every analog on QED, synthetic accessibility, cLogP, TPSA, ESOL solubility and PAINS and Brenk alerts. The filters are permissive on purpose, so THC itself passes."
+          },
+          {
+            "title": "Dock",
+            "body": "I dock a spread of candidates across the edit sites into CB1 and CB2, with the box centred on each co-crystal ligand."
+          },
+          {
+            "title": "Rank",
+            "body": "I combine the criteria as a weighted geometric mean, so one very poor property cannot be bought back by a good one. Docking enters as the difference from THC, with a ligand-efficiency term to counter Vina’s bias toward big molecules."
+          },
+          {
+            "title": "Evolve and refine",
+            "body": "I breed the next generation from the best analogs, then re-dock the shortlist at higher exhaustiveness."
+          },
+          {
+            "title": "Hand off",
+            "body": "I write the ranked SMILES, a CSV with every score and a report that keeps the calibration checks and caveats, ready for GastroPlus."
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "What I built to keep it honest",
+        "items": [
+          "I rebuilt HU-210 and JWH-133 from THC with my own edit operators, and tests assert their published formulas.",
+          "I add MolSoft’s web service for the docked shortlist only, and it is opt-in, throttled and capped. I check every response against the submitted molecule’s formula, because the page quietly answers for a demo molecule when it cannot read a structure.",
+          "When MolSoft fails, I store a labelled in-house estimate and announce the failure in the console, the report and the CSV, so a fallback never feeds the MolSoft scoring terms.",
+          "In agent mode the model can only request operations. RDKit, Vina and the run store produce every number it sees, and hard budgets cap its turns, dockings and minutes."
+        ]
+      }
+    ]
+  },
+  "results": {
+    "lead": "I generated ==123 THC analogs==, ranked 65 of them by CB1 and CB2 docking scores and narrowed them to **seven candidates** for GastroPlus modelling and experimental testing.",
+    "blocks": [
+      {
+        "type": "table",
+        "title": "My five docking controls",
+        "rowHeader": "Control",
+        "columns": [
+          {
+            "label": "Known pharmacology"
+          },
+          {
+            "label": "Docking reproduced it"
+          }
+        ],
+        "rows": [
+          {
+            "label": "HU-210",
+            "cells": [
+              "A very potent classical agonist, so it should bind better than THC",
+              "yes"
+            ]
+          },
+          {
+            "label": "CBD",
+            "cells": [
+              "Very weak orthosteric affinity, so it should bind worse than THC",
+              "yes"
+            ]
+          },
+          {
+            "label": "Rimonabant",
+            "cells": [
+              "A CB1-selective inverse agonist, so it should lean more toward CB1 than THC",
+              "yes"
+            ]
+          },
+          {
+            "label": "JWH-133",
+            "cells": [
+              "About 200× CB2-selective over CB1 in binding, so it should lean toward CB2",
+              "no"
+            ]
+          },
+          {
+            "label": "CP55940",
+            "cells": [
+              "More potent than THC, so it should bind better",
+              "no"
+            ]
+          }
+        ],
+        "note": "From my first full run: four cores, exhaustiveness 8, a single seed."
+      },
+      {
+        "type": "list",
+        "title": "What I took from it",
+        "items": [
+          "I used docking where it held, on pose and on binding relative to THC, and set the CB1-versus-CB2 selectivity term aside as unvalidated.",
+          "I ranked on docking, lipophilicity and predicted brain penetration together, so a candidate has to do well on all three.",
+          "A high rank can mean the same binding as THC with better drug-likeness, so my report counts how many candidates beat THC beyond the ±1 kcal/mol noise band.",
+          "MolSoft put THC’s MolLogP at 7.00 against 5.74 from the open Crippen estimate, so I read its scores as a relative signal, not a verdict."
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Said plainly",
+        "items": [
+          "Vina scores are not affinities, and docking says nothing about brain exposure. I treat the seven candidates as hypotheses for GastroPlus and the bench, not as results."
+        ]
+      }
+    ]
+  }
+}
