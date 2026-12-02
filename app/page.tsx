@@ -8,6 +8,7 @@ import { CaseStudyCards } from "@/components/case/CaseStudyCards";
 import { CaseStudyIndex } from "@/components/case/CaseStudyIndex";
 import { CATEGORY_LABELS, entryAnchor } from "@/lib/anchors";
 import { caseStudies } from "@/lib/case-studies";
+import { pageEntries, resumeEntries } from "@/lib/export";
 import { resume } from "@/lib/resume";
 import { portfolio } from "@/lib/portfolio";
 
@@ -27,6 +28,11 @@ export default function Home() {
   const studies = all
     .filter((s) => s.category === "case-study")
     .map(({ slug, title, slugLine, tags, keyFigure }) => ({ slug, title, slugLine, tags, keyFigure }));
+
+  // Everything the site holds that the PDF can carry: resume.json's entries,
+  // then every project page and case study that is not already one of them.
+  const resumeItems = resumeEntries(resume.experiences);
+  const exportEntries = [...resumeItems, ...pageEntries(all, resumeItems)];
 
   const index = [
     ...projects.map((s) => ({ id: entryAnchor("project", s.slug), label: s.title, group: CATEGORY_LABELS.project })),
@@ -85,7 +91,7 @@ export default function Home() {
 
       <ExportHost
         profile={profile}
-        experiences={resume.experiences}
+        experiences={exportEntries}
         skills={resume.skills}
         languages={languages}
       />

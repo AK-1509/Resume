@@ -9,7 +9,6 @@ import {
   type Density,
   type PrintModel,
 } from "@/lib/export";
-import { formatDuration } from "@/lib/format";
 
 /**
  * The print page, in HTML.
@@ -115,12 +114,12 @@ export const PrintLayout = forwardRef<
                     fontSize: px(body * SCALE.meta),
                   }}
                 >
-                  <p style={{ margin: 0 }}>{formatDuration(entry.startDate, entry.endDate)}</p>
+                  {entry.period && <p style={{ margin: 0 }}>{entry.period}</p>}
                   {entry.location && <p style={{ margin: 0 }}>{entry.location}</p>}
                 </div>
               </div>
 
-              {entry.responsibilities.length > 0 && (
+              {entry.bullets.length > 0 && (
                 <ul
                   style={{
                     margin: `${px(density.sectionGapPt * 0.25)} 0 0`,
@@ -131,7 +130,7 @@ export const PrintLayout = forwardRef<
                     listStyleType: "disc",
                   }}
                 >
-                  {entry.responsibilities.map((item) => (
+                  {entry.bullets.map((item) => (
                     <li key={item} style={{ breakInside: "avoid" }}>
                       {item}
                     </li>

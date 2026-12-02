@@ -1,3 +1,4 @@
+import { formatDuration } from "./format";
 import type { Experience, Profile, Skill } from "./schema";
 
 /* ---------------------------------------------------------------------------
@@ -55,8 +56,93 @@ export const SCALE = {
   meta: 0.82,
 } as const;
 
+/**
+ * One line item that can go on the page. Everything the site holds that can be
+ * exported — a resume.json entry, a project page, a case-study page — is turned
+ * into this shape first, so the dialog, the preview and the PDF each know about
+ * one kind of thing and never about where it came from.
+ */
+export type ExportEntry = {
+  /** Unique across every source. Resume ids are used as they are; a page's is
+   *  `page-<slug>`, so the two can never collide. */
+  id: string;
+  type: ExportType;
+  title: string;
+  /** Empty when there is none. */
+  organization: string;
+  /** Empty when the source holds no location (a project page has none). */
+  location: string;
+  /** Dates, or a sprint length. Empty when the source holds neither: nothing
+   *  is invented to fill the slot. */
+  period: string;
+  bullets: string[];
+  /** Whether the dialog ticks it at first. Only resume.json's own entries are,
+   *  so the default export is still the one-page resume it always was. */
+  defaultSelected: boolean;
+};
+
+export type ExportType = Experience["type"] | "case-study";
+
+/** The fields of a project page that the export reads. */
+export type ExportPage = {
+  slug: string;
+  category: "project" | "case-study";
+  title: string;
+  slugLine: string;
+  role: { sprint: string; moves: string[] };
+  keyFigure?: { value: string; label: string };
+};
+
+/** `**bold**` and `==highlight==` are page styling; a PDF line is plain text. */
+function plain(text: string): string {
+  return text.replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1");
+}
+
+/** The resume.json entries, as they have always printed. */
+export function resumeEntries(experiences: Experience[]): ExportEntry[] {
+  return experiences.map((e) => ({
+    id: e.id,
+    type: e.type,
+    title: e.title,
+    organization: e.organization,
+    location: e.location,
+    period: formatDuration(e.startDate, e.endDate),
+    bullets: e.responsibilities,
+    defaultSelected: true,
+  }));
+}
+
+/**
+ * A project page or case study as an entry: its one-line description, then the
+ * moves the author wrote for it, or the key figure when it has no moves. Only
+ * what the page already says; a page has no dates or location, so none appear.
+ *
+ * A page whose title matches a resume.json entry is left out: that entry is
+ * the resume's own wording of the same work, and listing both would print it
+ * twice.
+ */
+export function pageEntries(pages: ExportPage[], existing: ExportEntry[]): ExportEntry[] {
+  const taken = new Set(existing.map((e) => e.title.trim().toLowerCase()));
+  return pages
+    .filter((p) => !taken.has(p.title.trim().toLowerCase()))
+    .map((p) => {
+      const moves = p.role.moves.map(plain);
+      const figure = p.keyFigure ? [`${p.keyFigure.value} ${p.keyFigure.label}`] : [];
+      return {
+        id: `page-${p.slug}`,
+        type: p.category,
+        title: p.title,
+        organization: "",
+        location: "",
+        period: p.role.sprint,
+        bullets: [p.slugLine, ...(moves.length > 0 ? moves : figure)],
+        defaultSelected: false,
+      };
+    });
+}
+
 export type ExportSelection = {
-  /** Experience ids to print, in print order. */
+  /** Entry ids to print, in print order. */
   order: string[];
   /** Skill ids to print on the Skills line. */
   skillIds: string[];
@@ -66,18 +152,19 @@ export type ExportSelection = {
 export type PrintModel = {
   profile: Profile;
   /** Grouped for printing, preserving the user's chosen order within each. */
-  groups: { heading: string; entries: Experience[] }[];
+  groups: { heading: string; entries: ExportEntry[] }[];
   skills: Skill[];
   languages: string[];
 };
 
-const GROUP_HEADINGS: Record<Experience["type"], string> = {
+export const GROUP_HEADINGS: Record<ExportType, string> = {
   education: "Education",
   work: "Experience",
   project: "Projects",
+  "case-study": "Case studies",
 };
 
-const GROUP_ORDER: Experience["type"][] = ["education", "work", "project"];
+export const GROUP_ORDER: ExportType[] = ["education", "work", "project", "case-study"];
 
 /**
  * Turns a selection into the exact content the page will render. Empty groups
@@ -85,7 +172,7 @@ const GROUP_ORDER: Experience["type"][] = ["education", "work", "project"];
  */
 export function buildPrintModel(
   profile: Profile,
-  experiences: Experience[],
+  experiences: ExportEntry[],
   allSkills: Skill[],
   languages: string[],
   selection: ExportSelection,
@@ -93,7 +180,7 @@ export function buildPrintModel(
   const byId = new Map(experiences.map((e) => [e.id, e]));
   const chosen = selection.order
     .map((id) => byId.get(id))
-    .filter((e): e is Experience => Boolean(e));
+    .filter((e): e is ExportEntry => Boolean(e));
 
   const groups = GROUP_ORDER.map((type) => ({
     heading: GROUP_HEADINGS[type],
@@ -142,7 +229,7 @@ export function overflowAdvice(
 
   const entries = model.groups.flatMap((g) => g.entries);
   const longest = [...entries].sort(
-    (a, b) => b.responsibilities.join(" ").length - a.responsibilities.join(" ").length,
+    (a, b) => b.bullets.join(" ").length - a.bullets.join(" ").length,
   )[0];
 
   const unit = linesOver === 1 ? "line" : "lines";

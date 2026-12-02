@@ -1,13 +1,9 @@
 "use client";
 
-import { formatDuration } from "@/lib/format";
-import type { Experience, Skill } from "@/lib/schema";
+import { GROUP_HEADINGS, GROUP_ORDER, type ExportEntry } from "@/lib/export";
+import type { Skill } from "@/lib/schema";
 
-const GROUPS: { type: Experience["type"]; heading: string }[] = [
-  { type: "education", heading: "Education" },
-  { type: "work", heading: "Experience" },
-  { type: "project", heading: "Projects" },
-];
+const GROUPS = GROUP_ORDER.map((type) => ({ type, heading: GROUP_HEADINGS[type] }));
 
 function Checkbox({
   checked,
@@ -48,7 +44,7 @@ export function SelectPane({
   onToggleSkill,
   onToggleLanguages,
 }: {
-  experiences: Experience[];
+  experiences: ExportEntry[];
   skills: Skill[];
   selectedIds: string[];
   selectedSkillIds: string[];
@@ -72,7 +68,7 @@ export function SelectPane({
                 checked={selectedIds.includes(entry.id)}
                 onChange={(next) => onToggleExperience(entry.id, next)}
                 label={entry.organization ? `${entry.title}, ${entry.organization}` : entry.title}
-                hint={formatDuration(entry.startDate, entry.endDate)}
+                hint={entry.period || undefined}
               />
             ))}
           </fieldset>

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { onExportRequested } from "@/lib/export-event";
-import type { Experience, Profile, Skill } from "@/lib/schema";
+import type { ExportEntry } from "@/lib/export";
+import type { Profile, Skill } from "@/lib/schema";
 
 /**
  * The export dialog pulls in @dnd-kit and the print layout, and from there the
@@ -29,7 +30,7 @@ export function ExportHost({
   languages,
 }: {
   profile: Profile;
-  experiences: Experience[];
+  experiences: ExportEntry[];
   skills: Skill[];
   languages: string[];
 }) {

@@ -18,8 +18,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { formatDuration } from "@/lib/format";
-import type { Experience } from "@/lib/schema";
+import type { ExportEntry } from "@/lib/export";
 
 /**
  * Drag-and-drop reorder of the selected entries.
@@ -32,7 +31,7 @@ export function OrderPane({
   entries,
   onReorder,
 }: {
-  entries: Experience[];
+  entries: ExportEntry[];
   onReorder: (ids: string[]) => void;
 }) {
   const sensors = useSensors(
@@ -83,7 +82,7 @@ export function OrderPane({
   );
 }
 
-function SortableRow({ entry }: { entry: Experience }) {
+function SortableRow({ entry }: { entry: ExportEntry }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: entry.id,
   });
@@ -117,7 +116,7 @@ function SortableRow({ entry }: { entry: Experience }) {
         <p className="truncate font-sans text-ui font-medium text-strong">{entry.title}</p>
         <p className="metadata text-soft">
           {entry.organization ? `${entry.organization} · ` : ""}
-          {formatDuration(entry.startDate, entry.endDate)}
+          {entry.period}
         </p>
       </div>
     </li>

@@ -2,7 +2,6 @@
 
 import { Document, Page, Text, View, StyleSheet, Font } from "@react-pdf/renderer";
 import { SCALE, type Density, type PrintModel } from "@/lib/export";
-import { formatDuration } from "@/lib/format";
 
 /**
  * Fonts are self-hosted TTFs under public/fonts. @react-pdf/renderer embeds
@@ -125,16 +124,14 @@ export function ResumePdf({ model, density }: { model: PrintModel; density: Dens
                     ) : null}
                   </Text>
                   <View style={styles.entryMetaBlock}>
-                    <Text style={styles.entryMeta}>
-                      {formatDuration(entry.startDate, entry.endDate)}
-                    </Text>
-                    {entry.location && <Text style={styles.entryMeta}>{entry.location}</Text>}
+                    {entry.period ? <Text style={styles.entryMeta}>{entry.period}</Text> : null}
+                    {entry.location ? <Text style={styles.entryMeta}>{entry.location}</Text> : null}
                   </View>
                 </View>
 
-                {entry.responsibilities.length > 0 && (
+                {entry.bullets.length > 0 && (
                   <View style={styles.bullets}>
-                    {entry.responsibilities.map((item) => (
+                    {entry.bullets.map((item) => (
                       <View key={item} style={styles.bulletRow}>
                         <Text style={styles.bulletMark}>•</Text>
                         <Text style={{ flex: 1 }}>{item}</Text>

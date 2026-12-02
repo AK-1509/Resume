@@ -6,9 +6,10 @@ import {
   PAGE,
   buildPrintModel,
   pdfFilename,
+  type ExportEntry,
   type ExportSelection,
 } from "@/lib/export";
-import type { Experience, Profile, Skill } from "@/lib/schema";
+import type { Profile, Skill } from "@/lib/schema";
 import { PrintLayout } from "./PrintLayout";
 import { SelectPane } from "./SelectPane";
 import { OrderPane } from "./OrderPane";
@@ -33,7 +34,7 @@ export function ExportDialog({
   open: boolean;
   onClose: () => void;
   profile: Profile;
-  experiences: Experience[];
+  experiences: ExportEntry[];
   skills: Skill[];
   languages: string[];
 }) {
@@ -42,10 +43,11 @@ export function ExportDialog({
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Everything is selected by default; the export starts as the whole resume
-  // and the user subtracts from it.
+  // The export starts as the whole resume.json and the user subtracts from it.
+  // The project and case-study pages are listed too but start unticked: all of
+  // them together would not fit one page, so they are added, not subtracted.
   const [selection, setSelection] = useState<ExportSelection>(() => ({
-    order: experiences.map((e) => e.id),
+    order: experiences.filter((e) => e.defaultSelected).map((e) => e.id),
     skillIds: skills.map((s) => s.id),
     includeLanguages: languages.length > 0,
   }));
@@ -71,7 +73,7 @@ export function ExportDialog({
 
   const selectedEntries = selection.order
     .map((id) => experiences.find((e) => e.id === id))
-    .filter((e): e is Experience => Boolean(e));
+    .filter((e): e is ExportEntry => Boolean(e));
 
   function toggleExperience(id: string, next: boolean) {
     setSelection((s) => ({
