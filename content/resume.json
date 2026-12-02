@@ -465,6 +465,24 @@
       ],
       "gallery": [],
       "thumbnailId": null
+    },
+    {
+      "id": "independent-research-ai-assisted-lead-optimization",
+      "type": "project",
+      "title": "AI-Assisted Lead Optimization",
+      "organization": "Independent Research",
+      "location": "Los Angeles, CA",
+      "startDate": "2024-11",
+      "endDate": "2026-12",
+      "summary": "",
+      "responsibilities": [
+        "Built an AI-assisted pipeline that generated 123 THC analogs and ranked 65 by CB1 and CB2 docking scores.",
+        "Benchmarked docking against five pharmacology controls and ruled out receptor selectivity as a reliable ranking criterion.",
+        "Evaluated docking, lipophilicity, and predicted brain penetration to prioritize seven candidates for GastroPlus modeling and experimental testing."
+      ],
+      "endorsedSkills": [],
+      "gallery": [],
+      "thumbnailId": null
     }
   ]
 }
