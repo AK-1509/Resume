@@ -3,7 +3,7 @@
   "category": "project",
   "order": 3,
   "title": "Snooze Station",
-  "slugLine": "A Belkin device that fits in the palm of a hand and gives travelers quality sleep anywhere, with natural light, calming sounds and MagSafe charging.",
+  "slugLine": "A highly compact Belkin device that supports quality sleep anywhere, anytime, with ambient light, calming sounds and multi-device MagSafe charging.",
   "tags": [
     "Product design",
     "Prototyping",
@@ -32,12 +32,12 @@
     "results": ""
   },
   "research": {
-    "problem": "While traveling, we lose ==our ideal conditions for restorative sleep==: **an unfamiliar room disrupts the natural circadian rhythm and sleep schedule**.",
+    "problem": "Travelers lose ==the ideal conditions for restorative sleep==: **new environments disrupt their sleep routine and natural circadian rhythm**, and nothing compares to their routine at home.",
     "stakeholders": [
       {
         "kind": "Customer",
         "name": "Frequent travelers",
-        "note": "Persona: Max, 30, who travels often for work and leisure"
+        "note": "Persona: Max, 30, a business analyst who travels often for work and leisure, racks up high daily screen time and spends within their means"
       },
       {
         "kind": "Client",
@@ -47,45 +47,45 @@
       {
         "kind": "Competitor",
         "name": "Sleep audio and light devices",
-        "note": "Lullabar, Jabees PEACE, Hatch Restore"
+        "note": "Soundcore Sleep A30, Hatch Restore 3, Philips Wake-Up Light, Yogasleep Dohm"
       }
     ],
     "painPoints": [
       {
-        "label": "Harsh light",
-        "detail": "Harsh overhead lighting in an unfamiliar room."
-      },
-      {
-        "label": "Noise outside",
-        "detail": "Loud sound from outside the room."
+        "label": "An unfamiliar room",
+        "detail": "Uncomfortable lighting, unfamiliar sounds, an unexpected room layout and an unaccustomed time difference."
       },
       {
         "label": "A broken wind-down",
-        "detail": "They cannot sleep comfortably because their wind-down routine is disrupted the moment they leave home."
+        "detail": "Travelers cannot sleep comfortably because their wind-down routine is disrupted the moment they leave home."
       },
       {
-        "label": "Jet lag",
-        "detail": "Travel and jet lag disrupt the environmental cues that regulate the circadian rhythm."
+        "label": "Staying asleep",
+        "detail": "46.2% of the 13 travelers in our research struggle to stay asleep."
       },
       {
-        "label": "Screens and blue light",
-        "detail": "LED screens and blue light throw off the circadian rhythm."
+        "label": "Falling asleep",
+        "detail": "38.5% struggle to fall asleep."
+      },
+      {
+        "label": "Sleep irregularity",
+        "detail": "30.8% report irregular sleep."
       }
     ],
     "headlines": [
       {
-        "figure": "3 in 4",
-        "headline": "people do not sleep well while on business travel",
+        "figure": "4 in 5",
+        "headline": "people do not sleep well while traveling",
         "source": "BCD Travel, The Jakarta Post, Travel PR News"
       },
       {
         "figure": "44%",
-        "headline": "blame poor sleep on the unfamiliar environment",
+        "headline": "of travelers blame poor sleep on the unfamiliar environment",
         "source": "BCD Travel, The Jakarta Post, Travel PR News"
       },
       {
-        "figure": "54%",
-        "headline": "say poor sleep costs them their performance",
+        "figure": "51%",
+        "headline": "of travelers say poor sleep hurts their performance",
         "source": "BCD Travel, The Jakarta Post, Travel PR News"
       }
     ]
@@ -95,15 +95,23 @@
     "insights": [
       {
         "insight": "Light sets the body clock",
-        "evidence": "The body has a natural clock calibrated by the wavelengths of light it is exposed to. Overexposure to blue light disrupts it, while warm amber or orange light can recalibrate it."
+        "evidence": "Exposure to white light from the sun stimulates wakefulness, while a lack of light stimulates sleepiness."
       },
       {
         "insight": "Sleep comes when pressure and timing agree",
         "evidence": "Sleep begins when sleep pressure and circadian timing favor it; wakefulness begins when sleep pressure falls and circadian alerting signals rise."
       },
       {
+        "insight": "A disrupted rhythm delays sleep",
+        "evidence": "The circadian rhythm, managed mostly by the suprachiasmatic nucleus (SCN), mediates wakeful and restful states. Disrupting it can impair sleep onset by altering sleep latency, sleep architecture and the timing of transitions between NREM and REM sleep."
+      },
+      {
         "insight": "Relaxing tells the body it is time",
         "evidence": "Lying down in bed and clearing one’s head of thoughts tells the body to enter a sleepy state."
+      },
+      {
+        "insight": "Meals keep time too",
+        "evidence": "Digesting food triggers relaxation hormones that reroute energy to the GI system, stimulating a sleepy state."
       }
     ],
     "report": {
@@ -112,7 +120,7 @@
     "roadmap": []
   },
   "design": {
-    "lead": "Snooze Station recreates the ideal conditions for restorative sleep with a Belkin product: light, sound and charging in one object that keeps the wind-down routine consistent across any room and time zone.",
+    "lead": "Light, speaker and charging ==all in one Belkin product==, keeping a traveler’s wind-down and wake-up routine consistent across any room or time zone.",
     "blocks": [
       {
         "type": "table",
@@ -130,43 +138,62 @@
           {
             "label": "Adaptive light",
             "cells": [
-              "Warm amber for winding down, red for the middle of the night, and a slow warm ramp in the morning instead of an alarm that jolts you",
-              "Smooths the move between wakefulness and sleep by simulating the wavelengths of natural light"
+              "Adjustable brightness and color temperature, with simple touch or physical controls",
+              "Supports a smoother transition between wakefulness and sleep by simulating the wavelengths and intensity of natural light, countering LED screens and blue light that throw off the circadian rhythm"
             ]
           },
           {
             "label": "Bluetooth speaker",
             "cells": [
-              "Plays sounds from a wellness or streaming app: white noise, calming sounds and alarms",
-              "A consistent sleep environment without headphones or earbuds"
+              "Integrates with audio platforms to play white noise, calming sounds, music and alarms",
+              "Maintains the environmental cues that regulate the circadian rhythm when travel and jet lag disrupt them, without headphones or earbuds"
             ]
           },
           {
-            "label": "Multi-device charging",
+            "label": "Multi-charging dock",
             "cells": [
-              "The phone charges on the MagSafe plate at an angle; earbuds and other devices charge on the base",
-              "Keeps the nightstand setup simple and cable-free"
-            ]
-          },
-          {
-            "label": "Portable form",
-            "cells": [
-              "The charging pad folds flat, and at 4\" × 1.9\" it fits in a palm and packs easily in a bag",
-              "Sets up quickly in any room"
+              "The MagSafe plate charges the phone; the base charges earbuds and other devices",
+              "Keeps the bedside simple and clutter-free, and stress minimal during the wind-down routine"
             ]
           },
           {
             "label": "Simple controls",
             "cells": [
-              "Buttons on the device adjust light brightness and sound volume",
-              "No need to reach for the phone"
+              "Physical controls for light brightness and sound volume",
+              "Adjustments without a mobile app"
+            ]
+          },
+          {
+            "label": "Portable size",
+            "cells": [
+              "4\" × 1.9\", small enough to pack in a 22\" × 14\" × 9\" carry-on",
+              "Keeps the wind-down and wake-up routine consistent even away from home"
             ]
           }
         ]
       },
       {
         "type": "figure",
-        "title": "Lighting modes",
+        "title": "Portable size",
+        "image": {
+          "src": "/case-studies/snooze-station/portable-size.webp",
+          "alt": "An open carry-on suitcase packed with folded shirts and sweaters, a toiletry bag, a clear bag of bottles, a hairbrush and socks, with Snooze Station tucked into the top corner beside the shirts.",
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      {
+        "type": "list",
+        "title": "Adaptive lighting modes",
+        "items": [
+          "Gradually brightens in the morning and slowly dims in the evening, in step with the natural circadian rhythm",
+          "Red light to improve sleep quality and melatonin production",
+          "Blue light to promote wakefulness"
+        ]
+      },
+      {
+        "type": "figure",
+        "title": "Warm light and red light",
         "image": {
           "src": "/case-studies/snooze-station/lighting-modes.webp",
           "alt": "Snooze Station shown twice side by side: glowing warm amber on a black table in a pale room, and glowing red in the dark.",
@@ -182,6 +209,25 @@
           "alt": "Snooze Station with a phone on its tilted MagSafe plate and an earbuds case charging on its base, the base glowing warm.",
           "width": 1200,
           "height": 800
+        }
+      },
+      {
+        "type": "list",
+        "title": "Sleep schedule synchronization",
+        "items": [
+          "Syncs with the iPhone Sleep Schedule, bringing Snooze Station into an existing wind-down routine with minimal manual entry",
+          "Adjust light brightness from the app",
+          "Adjust sound volume from the app"
+        ]
+      },
+      {
+        "type": "figure",
+        "title": "Companion app",
+        "image": {
+          "src": "/case-studies/snooze-station/companion-app.webp",
+          "alt": "Seven companion app screens: a sleep time schedule, a wind-down routine that dims the lights, fades in a sleep sound and reminds you to dock your phone, light scenes named Candle, Sunset, Reading and Night, and a sounds screen.",
+          "width": 1600,
+          "height": 422
         }
       },
       {
@@ -255,71 +301,128 @@
         ]
       },
       {
-        "type": "figure",
-        "title": "Companion app",
-        "image": {
-          "src": "/case-studies/snooze-station/companion-app.webp",
-          "alt": "Seven companion app screens: a sleep time schedule, a wind-down routine that dims the lights, fades in a sleep sound and reminds you to dock your phone, light scenes named Candle, Sunset, Reading and Night, and a sounds screen.",
-          "width": 1600,
-          "height": 422
-        }
-      },
-      {
         "type": "steps",
-        "title": "Iterations",
+        "title": "Concept development",
         "items": [
           {
             "title": "Low fidelity",
-            "body": "Card and paper models of the dock and the puck."
+            "body": "Cardboard, wood and paper models of the base and the folding charging plate."
           },
           {
             "title": "Mid fidelity",
-            "body": "3D-printed parts of the shell and the puck."
+            "body": "3D-printed parts of the shell and the plate."
           },
           {
             "title": "High fidelity",
-            "body": "Finished models in the color variants."
+            "body": "Finished models with the folding MagSafe plate, lit from inside."
           }
         ]
       },
       {
         "type": "figure",
-        "title": "From the workbench",
+        "title": "From low to high fidelity",
         "image": {
-          "src": "/case-studies/snooze-station/iterations.webp",
-          "alt": "A workbench covered with 3D-printed white parts of the Snooze Station shell and puck, an earlier wood-colored model, pliers and screwdrivers.",
-          "width": 800,
-          "height": 1067
+          "src": "/case-studies/snooze-station/concept-development.webp",
+          "alt": "Twelve prototype photos in three groups. Low fidelity: cardboard and wood models of the base with a tilted plate, a model built around a Belkin BoostCharge box, and white rings and discs laid out on a desk. Mid fidelity: white 3D-printed models with the plate tilted up, a 3D printer printing a disc, and printed parts spread on a workbench beside pliers. High fidelity: white models with the plate open, a dark-topped model glowing warm, a row of white plates on stands, and a white model glowing amber.",
+          "width": 2000,
+          "height": 859
         }
       }
     ]
   },
   "results": {
-    "lead": "The final prototype sizes ==a $750M serviceable market==: 15 million frequent US travelers at a $50 average price, aiming for 1% of it in three years.",
+    "lead": "We tested the concept with 13 travelers: ==61.5% named the adaptive light and the multi-device charging as pros==, and a costed bill of materials brings it in at $24.47 a unit against a $99.99 target retail price.",
     "blocks": [
       {
-        "type": "sizing",
-        "title": "Market sizing",
-        "rings": [
+        "type": "bars",
+        "title": "What travelers said",
+        "lead": "13 travelers, each of whom had taken at least one trip with extended travel (4+ hours): 69.2% millennials (30–45) and 30.8% Gen Z (14–29).",
+        "items": [
           {
-            "name": "TAM",
-            "value": "$2.7B",
-            "label": "Total addressable market",
-            "note": "Global sleep tech devices, 2026."
+            "label": "Adaptive light",
+            "value": "61.5%",
+            "share": 61.5
           },
           {
-            "name": "SAM",
-            "value": "$750M",
-            "label": "Serviceable available market",
-            "note": "15M US frequent travelers × a $50 average selling price."
+            "label": "Multi-device charging",
+            "value": "61.5%",
+            "share": 61.5
           },
           {
-            "name": "SOM",
-            "value": "$7.5M",
-            "label": "Serviceable obtainable market",
-            "note": "1% of the SAM over three years."
+            "label": "Compact size: perfect dimensions",
+            "value": "46.2%",
+            "share": 46.2
+          },
+          {
+            "label": "Bluetooth speaker, named as a con",
+            "value": "46.2%",
+            "share": 46.2,
+            "muted": true
           }
+        ],
+        "note": "The share of participants who named each. They also found it easy to use, and said it replaces an oversized light and charger. 38.5% had taken five or six trips with extended travel."
+      },
+      {
+        "type": "list",
+        "title": "What gave them pause",
+        "items": [
+          "The speaker: they rarely use one, or already own a smart speaker",
+          "“It has a bit of everything, but none of the features are particularly advanced.”",
+          "“Having to charge it once in a couple of hours/less than an hour...could be counterintuitive to its portable nature”"
         ]
+      },
+      {
+        "type": "bars",
+        "title": "Cost per unit",
+        "lead": "FOB cost of $24.47 a unit, against a $99.99 target retail price.",
+        "items": [
+          {
+            "label": "Mechanical BOM (22 parts)",
+            "value": "$7.86",
+            "share": 32.1
+          },
+          {
+            "label": "Electrical BOM (20 parts and a USB-C cable)",
+            "value": "$9.18",
+            "share": 37.5
+          },
+          {
+            "label": "Transformation (SMT, assembly, test)",
+            "value": "$1.95",
+            "share": 8.0
+          },
+          {
+            "label": "Packaging",
+            "value": "$1.23",
+            "share": 5.0
+          },
+          {
+            "label": "Logistics",
+            "value": "$0.38",
+            "share": 1.6
+          },
+          {
+            "label": "Overhead",
+            "value": "$1.65",
+            "share": 6.7
+          },
+          {
+            "label": "Profit",
+            "value": "$2.22",
+            "share": 9.1
+          }
+        ],
+        "note": "Costed BOM for SKU SNZ-100, manufactured in China and free on board Yantian: 120,000 units in year one and 400,000 over three years, in four colourways (Midnight, Champagne, Lilac, Coral)."
+      },
+      {
+        "type": "figure",
+        "title": "Competitor and opportunity matrix",
+        "image": {
+          "src": "/case-studies/snooze-station/competitor-matrix.webp",
+          "alt": "A positioning map with two axes: home-based to traveler-friendly, and analog or manual to real-time synchronization. Hatch Restore 3 ($169.99) is home-based with real-time synchronization; Philips Wake-Up Light ($129.99) is home-based and analog; Soundcore Sleep A30 ($199.99) is traveler-friendly with real-time synchronization; Yogasleep Dohm ($49.99) is traveler-friendly and analog. Snooze Station sits alone in the far traveler-friendly, real-time corner, marked Blue Ocean: a synchronized sleep experience plus portable bedside utility, at a target price under $100.",
+          "width": 1561,
+          "height": 828
+        }
       },
       {
         "type": "table",
@@ -328,66 +431,88 @@
         "columns": [
           {
             "label": "Snooze Station",
+            "sub": "Under $100",
             "highlight": true
           },
           {
-            "label": "Lullabar"
+            "label": "Soundcore Sleep A30",
+            "sub": "$199.99"
           },
           {
-            "label": "Jabees PEACE"
+            "label": "Hatch Restore 3",
+            "sub": "$169.99"
           },
           {
-            "label": "Hatch Restore"
+            "label": "Philips Wake-Up Light",
+            "sub": "$129.99"
+          },
+          {
+            "label": "Yogasleep Dohm",
+            "sub": "$49.99"
           }
         ],
         "rows": [
           {
-            "label": "Simple physical controls",
+            "label": "Under $100",
             "cells": [
               "yes",
-              "yes",
-              "yes",
+              "no",
+              "no",
+              "no",
               "yes"
             ]
           },
           {
-            "label": "Sleep-focused speaker",
+            "label": "Real-time sleep routine",
             "cells": [
               "yes",
               "yes",
               "yes",
-              "yes"
+              "no",
+              "no"
             ]
           },
           {
-            "label": "Portable and travel-friendly",
+            "label": "Multi-device charging",
             "cells": [
               "yes",
+              "no",
+              "no",
+              "no",
+              "no"
+            ]
+          },
+          {
+            "label": "Ambient light",
+            "cells": [
+              "yes",
+              "no",
               "yes",
               "yes",
               "no"
             ]
           },
           {
-            "label": "Adaptive or ambient light",
+            "label": "Audio features",
             "cells": [
               "yes",
-              "no",
+              "yes",
+              "yes",
               "no",
               "yes"
             ]
           },
           {
-            "label": "Priced under $100",
+            "label": "Simple controls",
             "cells": [
               "yes",
-              "",
-              "",
-              ""
+              "yes",
+              "yes",
+              "yes",
+              "yes"
             ]
           }
-        ],
-        "note": "The team marked price for Snooze Station only."
+        ]
       }
     ]
   }
