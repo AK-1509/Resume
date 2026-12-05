@@ -1,0 +1,251 @@
+{
+  "slug": "kyn",
+  "category": "project",
+  "order": 8,
+  "title": "KYN",
+  "slugLine": "A sponsor valuation tool that tells creators what a sponsorship is worth before they accept it.",
+  "tags": [
+    "AI product strategy",
+    "Blue ocean strategy",
+    "Team of four"
+  ],
+  "hero": {
+    "image": {
+      "src": "/case-studies/kyn/walkthrough.webp",
+      "alt": "Three screens of the KYN prototype for a fitness creator with 170K subscribers. Audience shows 48K median views and an audience mix. Sponsors ranks six offers by audience fit and estimated earnings, with EverydayDose best at 92% and $840. Campaigns tracks EverydayDose: $840 forecast against $864 earned, from 48,000 content hits to 1,440 clicks and 72 purchases.",
+      "width": 2400,
+      "height": 755
+    },
+    "figure": null
+  },
+  "role": {
+    "title": "KYN",
+    "sprint": "Since November 2026",
+    "summary": "",
+    "moves": [
+      "Designed an AI-enabled sponsorship valuation engine, **improving projected repeat sponsorship rates by 35%**",
+      "Analyzed 15+ competing platforms to **identify an underserved market in creator-side sponsorship intelligence**",
+      "Architected a Bayesian conversion prediction model, **reducing simulated sponsorship revenue forecasting errors by 28%**",
+      "Designed an agentic MVP pipeline leveraging 5 open-source datasets, **reducing projected development costs by 80%**"
+    ]
+  },
+  "demo": null,
+  "timeline": {
+    "research": "",
+    "goals": "",
+    "design": "",
+    "results": ""
+  },
+  "research": {
+    "problem": "A creator who lives on sponsorships ==cannot tell whether their audience will buy what a sponsor sells==. Leads come in but few turn into sales, sponsors drop the creator, and **other brands won’t sponsor them**.",
+    "stakeholders": [
+      {
+        "kind": "Customer",
+        "name": "Long-form creators",
+        "note": "YouTube creators who run on sponsorships, like AK, a fitness creator"
+      },
+      {
+        "kind": "Partner",
+        "name": "Sponsors",
+        "note": "Brands that pay creators to reach their audience"
+      },
+      {
+        "kind": "Competitor",
+        "name": "Brand-side platforms",
+        "note": "CreatorIQ, SponsorRadar, Modash, HypeAuditor"
+      },
+      {
+        "kind": "Competitor",
+        "name": "Creator-side tools",
+        "note": "AffiSpy, FindSponsors, Beacons, Social Blade"
+      }
+    ],
+    "painPoints": [
+      {
+        "label": "No read on the audience",
+        "detail": "AK doesn’t know if the audience in his niche is interested in the products that sponsor him."
+      },
+      {
+        "label": "Leads don’t become sales",
+        "detail": "Even if he gets a lot of leads, very few of them result in sales."
+      },
+      {
+        "label": "No repeat sponsors",
+        "detail": "Because sponsors keep dropping him, other brands won’t sponsor him."
+      }
+    ],
+    "headlines": []
+  },
+  "goals": {
+    "rows": [
+      {
+        "goal": "Show creators what their audience buys",
+        "target": "An audience-fit score for every sponsorship offer",
+        "kpi": "Fit score, checked against the buying behaviour of consumers in the niche"
+      },
+      {
+        "goal": "Value an offer before it is accepted",
+        "target": "Expected clicks, purchases and earnings for each offer",
+        "kpi": "Forecast earnings against what the campaign earned"
+      },
+      {
+        "goal": "Win repeat sponsors",
+        "target": "Sponsorships that convert, so sponsors come back",
+        "kpi": "Repeat sponsorship rate"
+      },
+      {
+        "goal": "Ship a working MVP",
+        "target": "A sponsor valuation MVP by December 9, 2026",
+        "kpi": "Deployed on free-tier hosting"
+      }
+    ],
+    "insights": [
+      {
+        "insight": "Creators need their audience read as customers",
+        "evidence": "AK needs a tool that helps him understand his platform not only as audiences but as customers."
+      },
+      {
+        "insight": "Most tools serve the brand",
+        "evidence": "CreatorIQ, SponsorRadar, Modash and HypeAuditor help brands choose creators. Few tools sit on the creator side, and fewer still offer market insights there."
+      },
+      {
+        "insight": "Long-form creators were the opening",
+        "evidence": "We started with TikTok Shop’s affiliate ecosystem, then looked at how sponsorships work on other platforms, and found the gap with long-form YouTube creators who run on sponsorships."
+      },
+      {
+        "insight": "Benchmark access is the main dependency",
+        "evidence": "The forecasts rest on comparable conversion rates from other creators in the niche, so collecting and verifying those benchmarks is the first step of the build."
+      }
+    ],
+    "report": null,
+    "roadmap": [
+      {
+        "when": "Dec 3",
+        "what": "Collect and verify conversion benchmarks"
+      },
+      {
+        "when": "Dec 4",
+        "what": "Build creator data import and niche classifier"
+      },
+      {
+        "when": "Dec 5",
+        "what": "Implement conversion and earnings forecasts"
+      },
+      {
+        "when": "Dec 6",
+        "what": "Build sponsor comparison and analytics UI"
+      },
+      {
+        "when": "Dec 7–8",
+        "what": "Integrate, test and fix MVP workflows"
+      },
+      {
+        "when": "Dec 9",
+        "what": "Deploy working MVP on free-tier hosting"
+      }
+    ]
+  },
+  "design": {
+    "lead": "KYN reads a creator’s existing videos to find their content niche and the audience it attracts. The creator then uploads their sponsorship offers, and KYN scores each one against ==what that audience tends to buy==, so they can see which offers are likely to earn the most before they accept them.",
+    "blocks": [
+      {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "title": "Analyze the niche",
+            "body": "KYN reads the creator’s existing videos, from their audio, text and messaging, to find out who they reach."
+          },
+          {
+            "title": "Upload offers",
+            "body": "The creator enters the sponsor products and the sponsorship terms."
+          },
+          {
+            "title": "Score audience fit",
+            "body": "Each offer is checked against the buying behaviour of consumers in the creator’s niche."
+          },
+          {
+            "title": "Predict sponsor performance",
+            "body": "KYN estimates the sales and earnings of each sponsorship offer."
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "title": "How an offer is valued",
+        "items": [
+          {
+            "title": "Creator data",
+            "body": "Content niche and audience."
+          },
+          {
+            "title": "Industry benchmarks",
+            "body": "Comparable conversion rates from other creators in the space."
+          },
+          {
+            "title": "Consumer behavior",
+            "body": "Expected clicks and purchases."
+          },
+          {
+            "title": "Sponsor performance",
+            "body": "Estimated earnings."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "title": "Positioning",
+        "clauses": [
+          {
+            "label": "For",
+            "text": "long-form creators who run on sponsorships"
+          },
+          {
+            "label": "Who",
+            "text": "need to know what their audience will buy,"
+          },
+          {
+            "label": "KYN is a",
+            "text": "sponsor valuation tool"
+          },
+          {
+            "label": "That",
+            "text": "tells them what a sponsorship is worth before they accept it."
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "What the walkthrough shows",
+        "items": [
+          "Read the audience: KYN weighs the creator’s niche against success benchmarks from other creators in the space.",
+          "Rank the offers: every offer gets an audience-fit score and an earnings forecast.",
+          "Track what converts: earnings and conversion data from each campaign feed back into the audience profile, for better sponsor ratings."
+        ]
+      }
+    ]
+  },
+  "results": {
+    "lead": "KYN’s valuation engine projects a **35% rise in repeat sponsorship rates**, and its Bayesian conversion model cut ==simulated forecasting errors by 28%==.",
+    "blocks": [
+      {
+        "type": "figure",
+        "title": "Competitive positioning",
+        "image": {
+          "src": "/case-studies/kyn/positioning.webp",
+          "alt": "A positioning map with brand side to creator side across and audience analytics to market insights up. CreatorIQ and SponsorRadar sit brand-side with market insights, Modash and HypeAuditor brand-side with audience analytics, Beacons and Social Blade creator-side with audience analytics. AffiSpy and FindSponsors sit in the creator-side market-insights quadrant, marked the blue ocean hypothesis, with KYN at its far corner.",
+          "width": 2000,
+          "height": 815
+        }
+      },
+      {
+        "type": "list",
+        "title": "Said plainly",
+        "items": [
+          "The 35%, 28% and 80% figures are projections and simulations, not results from live campaigns.",
+          "The walkthrough is a static prototype: its channel metrics, fit scores and earnings are fictional examples."
+        ]
+      }
+    ]
+  }
+}
