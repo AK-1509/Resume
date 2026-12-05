@@ -483,6 +483,25 @@
       "endorsedSkills": [],
       "gallery": [],
       "thumbnailId": null
+    },
+    {
+      "id": "kyn",
+      "type": "project",
+      "title": "KYN",
+      "organization": "",
+      "location": "Los Angeles, CA",
+      "startDate": "2026-11",
+      "endDate": null,
+      "summary": "",
+      "responsibilities": [
+        "Designed an AI-enabled sponsorship valuation engine, improving projected repeat sponsorship rates by 35%.",
+        "Analyzed 15+ competing platforms to identify an underserved market in creator-side sponsorship intelligence.",
+        "Architected a Bayesian conversion prediction model, reducing simulated sponsorship revenue forecasting errors by 28%.",
+        "Designed an agentic MVP pipeline leveraging 5 open-source datasets, reducing projected development costs by 80%."
+      ],
+      "endorsedSkills": [],
+      "gallery": [],
+      "thumbnailId": null
     }
   ]
 }
