@@ -90,7 +90,6 @@ export type ExportPage = {
   title: string;
   slugLine: string;
   role: { sprint: string; moves: string[] };
-  keyFigure?: { value: string; label: string };
 };
 
 /** `**bold**` and `==highlight==` are page styling; a PDF line is plain text. */
@@ -114,8 +113,9 @@ export function resumeEntries(experiences: Experience[]): ExportEntry[] {
 
 /**
  * A project page or case study as an entry: its one-line description, then the
- * moves the author wrote for it, or the key figure when it has no moves. Only
- * what the page already says; a page has no dates or location, so none appear.
+ * moves the author wrote for it. Only what the page already says; a page has no
+ * dates or location, so none appear. The portfolio's key figure is left out: a
+ * lone statistic out of context costs a line and says little on a resume.
  *
  * A page whose title matches a resume.json entry is left out: that entry is
  * the resume's own wording of the same work, and listing both would print it
@@ -127,7 +127,6 @@ export function pageEntries(pages: ExportPage[], existing: ExportEntry[]): Expor
     .filter((p) => !taken.has(p.title.trim().toLowerCase()))
     .map((p) => {
       const moves = p.role.moves.map(plain);
-      const figure = p.keyFigure ? [`${p.keyFigure.value} ${p.keyFigure.label}`] : [];
       return {
         id: `page-${p.slug}`,
         type: p.category,
@@ -135,7 +134,7 @@ export function pageEntries(pages: ExportPage[], existing: ExportEntry[]): Expor
         organization: "",
         location: "",
         period: p.role.sprint,
-        bullets: [p.slugLine, ...(moves.length > 0 ? moves : figure)],
+        bullets: [p.slugLine, ...moves],
         defaultSelected: false,
       };
     });
