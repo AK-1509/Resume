@@ -4222,6 +4222,16 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
       min-height: 440px;
     }
+    /* The text column is wider here, so the veil holds further across:
+       a light picture must not wash out the white title. */
+    .cs-hero__bleed::after {
+      background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--color-espresso) 86%, transparent) 0%,
+        color-mix(in srgb, var(--color-espresso) 72%, transparent) 60%,
+        transparent 100%
+      );
+    }
     .cs-layout {
       grid-template-columns: minmax(0, 1fr);
       margin-top: 40px;
@@ -4287,6 +4297,11 @@
       grid-template-columns: minmax(0, 1fr);
       min-height: 0;
       gap: 8px;
+    }
+    /* The title spans the full width on a phone, so the veil does too:
+       white stays near 7:1 even over a white pixel. */
+    .cs-hero__bleed::after {
+      background: color-mix(in srgb, var(--color-espresso) 72%, transparent);
     }
     .cs-hero__art {
       min-height: 0;

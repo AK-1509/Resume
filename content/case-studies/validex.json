@@ -12,7 +12,12 @@
     "Solo project"
   ],
   "hero": {
-    "image": null,
+    "image": {
+      "src": "/case-studies/validex/stack.webp",
+      "alt": "Concept mockup of the Validex web app, with illustrative data: a My stack screen where magnesium glycinate is being tested on day 9 of 14, with sleep and energy ratings trending up, vitamin D3 marked Keep and omega-3 queued next, and a daily check-in card rating sleep and energy from 1 to 5.",
+      "width": 2400,
+      "height": 960
+    },
     "figure": null
   },
   "role": {
