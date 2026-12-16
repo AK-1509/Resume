@@ -1,0 +1,78 @@
+{
+  "slug": "validex",
+  "category": "project",
+  "order": 3,
+  "kind": "health",
+  "featured": true,
+  "title": "Validex",
+  "slugLine": "A small web app that helps people figure out which supplements actually work for them.",
+  "tags": [
+    "Product strategy",
+    "Market research",
+    "Solo project"
+  ],
+  "hero": {
+    "image": null,
+    "figure": null
+  },
+  "role": {
+    "title": "Product manager",
+    "sprint": "January to May 2026",
+    "summary": "I ran it solo as the product manager: shaping the idea, building the prototype, sizing the market, and testing whether real people wanted it.",
+    "moves": [
+      "Designed a functional web-app prototype enabling individuals to plan and optimize their supplement stacks.",
+      "Generated an experimentation framework for introducing supplements using outcomes-based dosage planning.",
+      "Conducted market research, producing market-sizing estimates, competitive-landscape analysis, and marketable user personas.",
+      "Conducted qualitative and quantitative product-validation tests through social media and digital interviews.",
+      "Achieved a **3.4% traffic-conversion rate** from more than 2,000 impressions."
+    ]
+  },
+  "demo": {
+    "href": "https://validex-health-labs.base44.app"
+  },
+  "timeline": {
+    "research": "",
+    "goals": "",
+    "design": "",
+    "results": ""
+  },
+  "research": {
+    "problem": "People take a handful of supplements and hope, with ==no way to tell which ones actually work for them==.",
+    "stakeholders": [],
+    "painPoints": [],
+    "headlines": []
+  },
+  "goals": {
+    "rows": [],
+    "insights": [],
+    "report": null,
+    "roadmap": []
+  },
+  "design": {
+    "lead": "Instead of taking a handful of pills and hoping, you add one at a time, track how you feel, and ==let the results tell you what to keep==.",
+    "blocks": [
+      {
+        "type": "steps",
+        "title": "How it works",
+        "items": [
+          {
+            "title": "Add one at a time",
+            "body": "Each supplement is introduced on its own, with outcomes-based dosage planning."
+          },
+          {
+            "title": "Track how you feel",
+            "body": "The outcomes are recorded as each supplement is added."
+          },
+          {
+            "title": "Keep what works",
+            "body": "The results tell you which supplements to keep."
+          }
+        ]
+      }
+    ]
+  },
+  "results": {
+    "lead": "Product-validation tests through social media and digital interviews reached more than 2,000 impressions, with a **3.4% traffic-conversion rate**.",
+    "blocks": []
+  }
+}

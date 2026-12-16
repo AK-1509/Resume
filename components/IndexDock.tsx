@@ -65,23 +65,33 @@ export function IndexDock({
     const sections = items.filter((item) => !item.href);
     if (sections.length === 0) return;
     let frame = 0;
+    // The lowest entry whose top has passed the line is current. Entries side
+    // by side in a strip that scrolls sideways share a top: of those, the
+    // first one in view is current, so scrolling the strip moves the mark.
     const update = () => {
       frame = 0;
-      let active: string | undefined;
+      let best: { id: string; top: number; left: number } | undefined;
       for (const item of sections) {
         const section = document.getElementById(item.id);
-        if (section && section.getBoundingClientRect().top <= CURRENT_LINE) active = item.id;
+        if (!section) continue;
+        const box = section.getBoundingClientRect();
+        if (box.top > CURRENT_LINE || box.right <= 0 || box.left >= window.innerWidth) continue;
+        const left = box.left >= -1 ? box.left : Infinity;
+        if (!best || box.top > best.top + 1 || (Math.abs(box.top - best.top) <= 1 && left < best.left)) {
+          best = { id: item.id, top: box.top, left };
+        }
       }
-      setCurrentId(active);
+      setCurrentId(best?.id);
     };
     const queue = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    window.addEventListener("scroll", queue, { passive: true });
+    // Captured, so a strip scrolling sideways is heard as well as the page.
+    document.addEventListener("scroll", queue, { capture: true, passive: true });
     window.addEventListener("resize", queue);
     queue();
     return () => {
-      window.removeEventListener("scroll", queue);
+      document.removeEventListener("scroll", queue, { capture: true });
       window.removeEventListener("resize", queue);
       if (frame) cancelAnimationFrame(frame);
     };

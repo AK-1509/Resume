@@ -1,90 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
-import { entryAnchor } from "@/lib/anchors";
-import type { CaseStudy } from "@/lib/schema";
+import { PROJECT_KINDS, PROJECT_KIND_LABELS } from "@/lib/schema";
+import { kindClass, ProjectCard, type ProjectCardData } from "./ProjectCard";
 
-export type CaseStudyCardData = Pick<CaseStudy, "slug" | "title" | "slugLine" | "tags" | "hero" | "role">;
-
-const RINGS = [70, 120, 170, 220, 270, 298];
+export type CaseStudyCardData = ProjectCardData;
 
 /**
- * One project on the portfolio page, set straight on the canvas: its words
- * at the left and its picture fading in at the right, over a soft field of
- * colour with no edge.
- *
- * The whole entry is one link, named by its title, so it is one target with
- * one focus ring round it. On hover the picture rises and the arrow moves on.
+ * The projects on the portfolio: the top projects as wide liquid-glass cards,
+ * then the way to every project on /projects.
  */
-function Entry({ study }: { study: CaseStudyCardData }) {
-  const { figure, image } = study.hero;
-  const meta = [study.role.title.trim(), study.role.sprint.trim()].filter(Boolean).join(" · ");
-  const titleId = `${study.slug}-entry-title`;
-  return (
-    <li id={entryAnchor("project", study.slug)} className="cs-entry-item">
-      <Link className="cs-entry" href={`/projects/${study.slug}`} aria-labelledby={titleId}>
-        <div className="cs-entry__text">
-          {study.tags.length > 0 && (
-            <ul className="pf-skills" aria-label="About this project">
-              {study.tags.map((tag) => (
-                <li key={tag} className="druid-tag">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
-          <h3 id={titleId} className="cs-entry__title">
-            {study.title}
-          </h3>
-          <p className="cs-entry__slug">{study.slugLine}</p>
-          {meta && <p className="druid-caption cs-entry__meta">{meta}</p>}
-          <span className="cs-entry__cta" aria-hidden="true">
-            See the project
-            <svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M4 10h12M11 5l5 5-5 5" />
-            </svg>
-          </span>
-        </div>
-
-        {/* The picture repeats what the link names, so it is decoration here. */}
-        <div className="cs-entry__art" aria-hidden="true">
-          {image ? (
-            <Image src={image.src} alt="" fill sizes="(min-width: 960px) 560px, 92vw" className="cs-entry__img" />
-          ) : (
-            <svg className="cs-entry__rings" viewBox="0 0 600 600" fill="none">
-              {RINGS.map((r) => (
-                <circle key={r} cx="300" cy="300" r={r} stroke="currentColor" strokeWidth="1" />
-              ))}
-            </svg>
-          )}
-          {figure && (
-            <div className="cs-entry__figure">
-              <Image
-                src={figure.src}
-                alt=""
-                width={figure.width}
-                height={figure.height}
-                sizes="(min-width: 960px) 220px, 46vw"
-              />
-            </div>
-          )}
-        </div>
-      </Link>
-    </li>
-  );
-}
-
-/** The projects: the work built, one large entry per project page. */
-export function CaseStudyCards({ studies }: { studies: CaseStudyCardData[] }) {
+export function CaseStudyCards({ studies, total }: { studies: CaseStudyCardData[]; total: number }) {
   if (studies.length === 0) return null;
   return (
-    <section id="projects" className="druid-section pf-block cs-studies" aria-labelledby="projects-title">
+    <section id="projects" className="druid-section pf-block" aria-labelledby="projects-title">
       <div className="druid-container">
         <div className="pf-block__head">
           <h2 id="projects-title" className="pf-block__title">
@@ -94,11 +21,41 @@ export function CaseStudyCards({ studies }: { studies: CaseStudyCardData[] }) {
             Back to the top
           </a>
         </div>
-        <ul className="cs-cards">
+        <ul className="pc-list">
           {studies.map((study) => (
-            <Entry key={study.slug} study={study} />
+            <ProjectCard key={study.slug} study={study} variant="feature" />
           ))}
         </ul>
+
+        {total > studies.length && (
+          <div id="all-projects" className="pf-glass-card pc-more">
+            <div>
+              <h3 className="pc-more__title">See all projects</h3>
+              <p>All {total} projects, grouped by kind.</p>
+              <ul className="pc-more__kinds" aria-label="Kinds of project">
+                {PROJECT_KINDS.map((kind) => (
+                  <li key={kind} className={`pc__kind ${kindClass(kind)}`}>
+                    {PROJECT_KIND_LABELS[kind]}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Link className="druid-button" href="/projects">
+              See all projects
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

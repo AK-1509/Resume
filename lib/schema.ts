@@ -471,6 +471,21 @@ const optionalLink = z
 export const CASE_CATEGORIES = ["project", "case-study"] as const;
 export type CaseCategory = (typeof CASE_CATEGORIES)[number];
 
+/**
+ * What kind of project it is. Each kind tints the project's liquid-glass card
+ * with its own colour, and names itself on the card, so the colour is never
+ * the only sign: ocean blue for business development, light green for health
+ * and wellness, red for software (games included).
+ */
+export const PROJECT_KINDS = ["business", "health", "software"] as const;
+export type ProjectKind = (typeof PROJECT_KINDS)[number];
+
+export const PROJECT_KIND_LABELS: Record<ProjectKind, string> = {
+  business: "Business development",
+  health: "Health & wellness",
+  software: "Software & games",
+};
+
 /** The live hero mockups that exist in code. A page names one in `hero.live`. */
 export const LIVE_MOCKUPS = ["tunity-journey"] as const;
 export type LiveMockup = (typeof LIVE_MOCKUPS)[number];
@@ -482,10 +497,19 @@ export const CaseStudySchema = z.object({
   category: z.enum(CASE_CATEGORIES).default("project"),
   /** Position in the Index, lowest first. Ties fall back to the title. */
   order: z.number().optional(),
+  /** Projects only: the kind of project, which colours its card. */
+  kind: z
+    .enum(PROJECT_KINDS, {
+      error: `kind must be exactly one of "business", "health" or "software".`,
+    })
+    .optional(),
+  /** Projects only: one of the top projects shown on the portfolio page.
+   *  Every project is on /projects. */
+  featured: z.boolean().optional(),
   /**
-   * One figure that sums the work up, shown beside it in the Case Studies
-   * list (e.g. "8,560" / "pairs a year to break even"). It must be a figure
-   * the page itself states.
+   * One figure that sums the work up (e.g. "8,560" / "pairs a year to break
+   * even"). It must be a figure the page itself states. The portfolio no
+   * longer shows it; the PDF export prints it for a page with no moves.
    */
   keyFigure: z
     .object({
@@ -610,6 +634,12 @@ export function caseStudyIssues(study: CaseStudy, file: string): { where: string
     issues.push({
       where: "slug",
       what: `The slug is "${study.slug}" but the file is ${file}.json. They must match, because the slug is the page's URL. Rename one of them.`,
+    });
+  }
+  if (study.category === "case-study" && (study.kind || study.featured)) {
+    issues.push({
+      where: study.kind ? "kind" : "featured",
+      what: `"kind" and "featured" are for projects. A case study sits in the case-studies band, so remove the field.`,
     });
   }
   const prefix = `/case-studies/${study.slug}/`;

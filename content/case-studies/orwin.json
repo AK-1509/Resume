@@ -2,6 +2,8 @@
   "slug": "orwin",
   "category": "project",
   "order": 1,
+  "kind": "business",
+  "featured": true,
   "title": "Orwin",
   "slugLine": "An AI-native workflow for software teams that designs the solution, builds the architecture and reviews the code, all on one board.",
   "tags": [

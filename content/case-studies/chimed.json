@@ -1,7 +1,8 @@
 {
   "slug": "chimed",
   "category": "project",
-  "order": 4,
+  "order": 7,
+  "kind": "health",
   "title": "ChiMED",
   "slugLine": "A wristband that reads the three pulse points of Traditional Chinese Medicine and uses AI to turn them into preventive health guidance.",
   "tags": [

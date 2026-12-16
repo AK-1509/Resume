@@ -560,7 +560,15 @@ export function CaseStudyPage({
         <div className="cs-end">
           <div>
             <h2 id="more-work-title">More {kindMany.toLowerCase()}</h2>
-            <p>Every {kindOne} is on the main page.</p>
+            <p>
+              {study.category === "project" ? (
+                <>
+                  Every project is on <Link href="/projects">the projects page</Link>.
+                </>
+              ) : (
+                "Every case study is on the main page."
+              )}
+            </p>
             <p className="cs-end__contact">
               <a href={`mailto:${email}`}>{email}</a>
             </p>

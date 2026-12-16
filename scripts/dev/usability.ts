@@ -103,7 +103,7 @@ async function task3(page: Page) {
   const current = await page.evaluate(
     () => document.querySelector(".druid-index a[aria-current='location']")?.getAttribute("href") ?? "",
   );
-  const titleInView = await visible(page, `#${target.slug}-entry-title`);
+  const titleInView = await visible(page, `#${target.slug}-card-title`);
   await page.locator(`#${target.anchor} a`).click();
   await page.waitForURL(`**${target.href}`, { timeout: 10_000 }).catch(() => null);
   const h1 = await heading(page);
@@ -130,7 +130,7 @@ async function task3b(page: Page) {
     () => document.querySelector(".druid-index a[aria-current='location']")?.getAttribute("href") ?? "",
   );
   const rowInView = await visible(page, `#${target.anchor}`);
-  await page.getByRole("link", { name: target.title, exact: true }).and(page.locator(".cs-row")).click();
+  await page.getByRole("link", { name: target.title, exact: true }).and(page.locator(".cs-card")).click();
   await page.waitForURL(`**${target.href}`, { timeout: 10_000 }).catch(() => null);
   const h1 = await heading(page);
   const i = caseStudies.indexOf(target);

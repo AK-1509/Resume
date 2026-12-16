@@ -52,6 +52,13 @@
   --color-error: #8a3638;
   --color-error-light: #f0bbb7;
 
+  /* Project kinds. Each tints a project's liquid-glass card. They are glass
+     tints and glow only, DECORATIVE ONLY: text on the cards stays on the
+     page tokens, and the kind is named on every card in words. */
+  --color-ocean: #2a7ab0; /* ocean blue: business development */
+  --color-leaf: #9fd27f; /* light green: health and wellness */
+  --color-ember: #d2483c; /* red: software and games */
+
   /* Type families, wired to next/font variables in app/layout.tsx. Frutiger is
      the system's heading face, but its licence does not cover a public repo,
      so headings run on the system's own fallback, Schibsted Grotesk. */
@@ -726,12 +733,461 @@
     min-height: 44px;
   }
 
-  /* Case studies: a ledger on a brown band, the one contrasting ground on the
-     page. One row per company, read across: the company and the kind of
-     work, the summary, the figure the work turned on. No cards: the band is
-     the container and hairlines divide the rows. ----------------------------- */
+  /* ------------------------------------------------------------------------
+     Projects: liquid-glass cards, tinted by the kind of project. Ocean blue
+     for business development, light green for health and wellness, red for
+     software and games. The tint lives in the glass, its rim and its glow;
+     the words stay on the page tokens, and the kind is named in words on
+     every card, so colour is never the only sign.
+     ------------------------------------------------------------------------ */
+  .pc {
+    --tint: var(--color-gold-light);
+    --tint-a: 30%;
+    --tint-b: 12%;
+    --rim: color-mix(in srgb, var(--color-white) 62%, transparent);
+    --sheen: color-mix(in srgb, var(--color-white) 70%, transparent);
+  }
+  .pc--business {
+    --tint: var(--color-ocean);
+  }
+  .pc--health {
+    --tint: var(--color-leaf);
+    --tint-a: 44%;
+    --tint-b: 18%;
+  }
+  .pc--software {
+    --tint: var(--color-ember);
+    --tint-a: 26%;
+    --tint-b: 10%;
+  }
+  :root[data-theme="dark"] .pc {
+    --tint-a: 34%;
+    --tint-b: 12%;
+    --rim: color-mix(in srgb, var(--color-white) 18%, transparent);
+    --sheen: color-mix(in srgb, var(--color-white) 16%, transparent);
+  }
+  :root[data-theme="dark"] .pc--health {
+    --tint-a: 24%;
+    --tint-b: 8%;
+  }
+  .pc-item {
+    scroll-margin-top: 100px;
+  }
+  .druid-root .pc {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    overflow: hidden;
+    height: 100%;
+    border-radius: 28px;
+    color: var(--text-strong);
+    text-decoration: none;
+    background:
+      linear-gradient(
+        140deg,
+        color-mix(in srgb, var(--tint) var(--tint-a), transparent) 0%,
+        color-mix(in srgb, var(--tint) var(--tint-b), transparent) 55%,
+        color-mix(in srgb, var(--tint) var(--tint-a), transparent) 100%
+      ),
+      var(--glass-card);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    border: 1px solid var(--rim);
+    box-shadow:
+      inset 0 1px 0 var(--sheen),
+      inset 0 -1px 0 color-mix(in srgb, var(--tint) 40%, transparent),
+      inset 0 0 32px color-mix(in srgb, var(--tint) 16%, transparent),
+      0 24px 48px -24px color-mix(in srgb, var(--tint) 55%, transparent),
+      0 8px 28px var(--glass-shadow);
+    transition:
+      transform 220ms var(--ease-out),
+      box-shadow 220ms var(--ease-out);
+  }
+  /* The light the glass catches: a soft specular bloom at the top left and a
+     thin bright edge along the top, as liquid glass bends the light at its rim. */
+  .pc::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 70% at 0% 0%, var(--sheen), transparent 46%),
+      radial-gradient(90% 60% at 100% 100%, color-mix(in srgb, var(--tint) 22%, transparent), transparent 60%);
+    opacity: 0.55;
+  }
+  .pc::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      160deg,
+      var(--sheen) 0%,
+      transparent 28%,
+      transparent 70%,
+      color-mix(in srgb, var(--tint) 60%, transparent) 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .pc__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .pc__text .pf-skills {
+    margin-bottom: 2px;
+  }
+  /* The kind, named in words, with a swatch of its colour. */
+  .pc__kind {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    color: var(--text-strong);
+  }
+  .pc__kind::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--tint);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--tint) 30%, transparent);
+  }
+  .druid-root .pc__title {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .druid-root .pc__slug {
+    margin: 0;
+    max-width: 44ch;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .druid-root .pc__meta {
+    margin: 0;
+    color: var(--text-soft);
+  }
+  .pc__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 8px;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--text-strong);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+  }
+  .pc__cta svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 220ms var(--ease-out);
+  }
+  .pc__art {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--tint) 14%, transparent);
+    box-shadow: inset 0 0 0 1px var(--rim);
+  }
+  /* A hero picture keeps its left for the page title, so its subject sits
+     at the right: show that side. */
+  .pc__img {
+    object-fit: cover;
+    object-position: 100% 0%;
+  }
+  .pc__rings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(120%, 560px);
+    aspect-ratio: 1 / 1;
+    translate: -50% -50%;
+    color: var(--text-strong);
+    opacity: 0.18;
+  }
+  .pc__figure {
+    position: absolute;
+    inset: 8% 18% 0;
+    display: grid;
+    place-items: start center;
+  }
+  .pc__figure img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    filter: drop-shadow(14px 18px 22px color-mix(in srgb, var(--color-espresso) 36%, transparent));
+  }
+
+  /* A top project on the portfolio: wide, its words at the left and its
+     picture at the right. */
+  .pc-list {
+    display: grid;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .druid-root .pc--feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 32px 44px;
+    min-height: 420px;
+    padding: 40px;
+  }
+  .druid-root .pc--feature .pc__title {
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1;
+  }
+  .druid-root .pc--feature .pc__slug {
+    font-size: clamp(17px, 1.4vw, 20px);
+  }
+  .pc--feature .pc__text {
+    padding-block: 4px;
+  }
+  .pc--feature .pc__art {
+    min-height: 340px;
+  }
+
+  /* A project on /projects: a smaller card, its picture on top. */
+  .pc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .druid-root .pc--compact {
+    grid-template-rows: auto 1fr;
+    gap: 22px;
+    padding: 18px 18px 26px;
+  }
+  .pc--compact .pc__art {
+    order: -1;
+    aspect-ratio: 16 / 10;
+  }
+  .pc--compact .pc__text {
+    padding-inline: 8px;
+  }
+  .druid-root .pc--compact .pc__title {
+    font-size: clamp(28px, 2.6vw, 36px);
+    line-height: 1.05;
+  }
+  .druid-root .pc--compact .pc__slug {
+    font-size: 17px;
+  }
+
+  .pc:focus-visible {
+    outline-offset: 6px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pc:hover .pc__cta {
+      text-decoration-thickness: 2.5px;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .druid-root .pc:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 1px 0 var(--sheen),
+        inset 0 -1px 0 color-mix(in srgb, var(--tint) 40%, transparent),
+        inset 0 0 40px color-mix(in srgb, var(--tint) 22%, transparent),
+        0 30px 56px -22px color-mix(in srgb, var(--tint) 65%, transparent),
+        0 10px 32px var(--glass-shadow);
+    }
+    .pc:hover .pc__cta svg {
+      transform: translateX(4px);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .druid-root .pc:active {
+      transform: scale(0.98);
+      transition-duration: 120ms;
+    }
+  }
+  @media (max-width: 959px) {
+    .druid-root .pc--feature {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      padding: 22px 22px 30px;
+    }
+    .pc--feature .pc__art {
+      order: -1;
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+    .pc--feature .pc__text {
+      padding-inline: 6px;
+    }
+  }
+  @media (forced-colors: active) {
+    .druid-root .pc {
+      border: 1px solid CanvasText;
+    }
+    .pc__kind::before {
+      background: CanvasText;
+    }
+  }
+
+  /* After the top projects: the way to every project. */
+  .pc-more {
+    scroll-margin-top: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 40px;
+    margin-top: 48px;
+    padding: 32px 40px;
+  }
+  .druid-root .pc-more__title {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 2.6vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .druid-root .pc-more p {
+    margin: 0;
+    color: var(--text-soft);
+  }
+  .pc-more__kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pc-more__kinds .pc__kind {
+    font-weight: 500;
+  }
+  @media (max-width: 639px) {
+    .pc-more {
+      padding: 24px 22px;
+    }
+  }
+
+  /* The /projects page: every project, a section per kind. */
+  .pa-head {
+    padding-top: 152px;
+    padding-bottom: 8px;
+  }
+  .druid-root .pa-head h1 {
+    margin: 0;
+    font-size: clamp(44px, 5.4vw, 72px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  .druid-root .pa-head p {
+    margin: 18px 0 0;
+    max-width: 56ch;
+    font-size: clamp(18px, 1.5vw, 20px);
+  }
+  .pa-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .druid-root .pa-jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    color: var(--text-strong);
+    text-decoration: none;
+  }
+  .druid-root .pa-jump a {
+    background: var(--glass-card);
+    border: 1px solid var(--glass-line);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .druid-root .pa-jump a:hover {
+      background: color-mix(in srgb, var(--tint) 22%, var(--glass-card));
+    }
+  }
+  .pa-group {
+    padding-block: 56px 24px;
+    scroll-margin-top: 100px;
+  }
+  .pa-group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-bottom: 32px;
+  }
+  .druid-root .pa-group__title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .pa-group__title::before {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--tint);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--tint) 28%, transparent);
+  }
+  .druid-root .pa-group__count {
+    margin: 0;
+    color: var(--text-soft);
+  }
+  .pa-foot {
+    padding-block: 64px 120px;
+  }
+  .pa-foot__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .druid-root .pa-foot .pc-more {
+    margin-top: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     Case studies: a horizontal strip on the brown band, one card per
+     company. A mouse drags the strip itself; the rail under it is a
+     scrollbar to grab; the arrow buttons step through it from the keyboard;
+     touch scrolls it natively. Tab moves through the cards and scrolls each
+     one into view.
+     ------------------------------------------------------------------------ */
   .pf-block.cs-index {
-    padding-block: 104px 120px;
+    padding-block: 104px 112px;
+    overflow-x: clip;
   }
   .cs-index__intro {
     max-width: 640px;
@@ -741,170 +1197,246 @@
     max-width: 52ch;
     color: var(--soft);
   }
-  .cs-index__list {
-    list-style: none;
+  .cs-index .pf-block__head {
+    margin-bottom: 40px;
+  }
+  .cs-scroller {
+    --gutter: max(48px, calc((100% - 1280px) / 2));
+    position: relative;
+  }
+  .cs-scroller__view {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    padding: 8px var(--gutter) 28px;
+    scrollbar-width: none;
+  }
+  .cs-scroller__view::-webkit-scrollbar {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .cs-scroller__view {
+      cursor: grab;
+      user-select: none;
+    }
+  }
+  /* Everything fits: nothing to scroll, so no rail and no buttons. */
+  .cs-scroller__bar.is-idle {
+    visibility: hidden;
+  }
+  .cs-scroller__view[data-dragging="true"] {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+  }
+  .cs-scroller__view[data-dragging="true"] a {
+    pointer-events: none;
+  }
+  .cs-track {
+    display: flex;
+    gap: 20px;
     margin: 0;
     padding: 0;
-    border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    list-style: none;
   }
-  .cs-index__item {
-    border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  .cs-slide {
+    flex: none;
+    width: clamp(272px, 28vw, 360px);
+    scroll-snap-align: start;
     scroll-margin-top: 100px;
   }
-  .druid-root .cs-row {
-    --row-pad: 20px;
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 0.75fr) 24px;
-    align-items: center;
-    gap: 12px 40px;
-    margin-inline: calc(var(--row-pad) * -1);
-    padding: 28px var(--row-pad);
-    border-radius: 14px;
+  .druid-root .cs-card {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%;
+    min-height: 320px;
+    padding: 28px 26px 24px;
+    border-radius: 22px;
     color: inherit;
     text-decoration: none;
+    background: color-mix(in srgb, var(--color-white) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-white) 16%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-white) 12%, transparent);
     transition:
       background-color 200ms ease,
       transform 160ms var(--ease-druid);
+    -webkit-user-drag: none;
   }
-  .cs-row__name {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-  }
-  .druid-root .cs-row__title {
+  .druid-root .cs-card__title {
     margin: 0;
-    font-size: clamp(24px, 2.4vw, 32px);
+    font-size: clamp(24px, 2.2vw, 30px);
     font-weight: 700;
-    line-height: 1.15;
+    line-height: 1.12;
     letter-spacing: -0.02em;
   }
   /* The underline that draws under the company's name on hover and focus. */
-  .cs-row__title-text {
+  .cs-card__title-text {
     background: linear-gradient(var(--color-gold-light), var(--color-gold-light)) 0 100% / 0 2px no-repeat;
     transition: background-size 240ms var(--ease-druid);
   }
-  .cs-row__kind,
-  .cs-row__label {
+  .cs-card__kind {
     font-size: 14px;
-    line-height: 1.4;
+    line-height: 1.45;
     color: var(--soft);
   }
   /* A tag never breaks inside itself ("Go-to-market"); the line breaks
      between tags instead. */
-  .cs-row__tag {
+  .cs-card__tag {
     white-space: nowrap;
   }
-  .cs-row__slug {
+  .cs-card__slug {
     font-size: 17px;
     line-height: 1.5;
-    color: color-mix(in srgb, currentColor 86%, transparent);
+    color: color-mix(in srgb, currentColor 88%, transparent);
     text-wrap: pretty;
   }
-  .cs-row__figure {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .cs-row__value {
+  .cs-card__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 6px;
     font-family: var(--font-heading);
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-size: 16px;
     color: var(--color-gold-light);
   }
-  /* Placed by column, so a row without a figure keeps its arrow at the end. */
-  .cs-row__arrow {
-    grid-column: 4;
-    grid-row: 1;
-    width: 22px;
-    height: 22px;
-    justify-self: end;
-    color: var(--color-gold-light);
+  .cs-card__go svg {
+    width: 20px;
+    height: 20px;
     transition: transform 200ms var(--ease-druid);
   }
-  .cs-row:focus-visible .cs-row__title-text {
+  .cs-card:focus-visible .cs-card__title-text {
     background-size: 100% 2px;
   }
   @media (hover: hover) and (pointer: fine) {
-    .druid-root .cs-row:hover {
-      background-color: color-mix(in srgb, var(--color-white) 6%, transparent);
+    .druid-root .cs-card:hover {
+      background-color: color-mix(in srgb, var(--color-white) 11%, transparent);
     }
-    .cs-row:hover .cs-row__title-text {
+    .cs-card:hover .cs-card__title-text {
       background-size: 100% 2px;
     }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    .cs-row:hover .cs-row__arrow {
+    .cs-card:hover .cs-card__go svg {
       transform: translateX(4px);
     }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .druid-root .cs-row:active {
-      transform: scale(0.99);
+    .druid-root .cs-card:active {
+      transform: scale(0.98);
       transition-duration: 120ms;
     }
   }
-  /* Narrower: the summary drops under the name and the figure. */
-  @media (max-width: 1079px) {
-    .druid-root .cs-row {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr) 24px;
-      gap: 10px 32px;
-    }
-    .cs-row__name {
-      grid-column: 1;
-      grid-row: 1;
-    }
-    .cs-row__figure {
-      grid-column: 2;
-      grid-row: 1;
-    }
-    .cs-row__arrow {
-      grid-column: 3;
-      grid-row: 1;
-    }
-    .cs-row__slug {
-      grid-column: 1 / 3;
-      grid-row: 2;
+
+  /* Under the strip: the arrow buttons, and the rail with its thumb. */
+  .cs-scroller__bar {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 8px;
+  }
+  .cs-scroller__rail {
+    position: relative;
+    flex: 1;
+    height: 44px;
+    cursor: pointer;
+    touch-action: none;
+  }
+  .cs-scroller__rail::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 4px;
+    translate: 0 -50%;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-white) 18%, transparent);
+  }
+  .cs-scroller__thumb {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    height: 10px;
+    min-width: 48px;
+    translate: 0 -50%;
+    border-radius: 999px;
+    background: var(--color-gold-light);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold-light) 18%, transparent);
+    cursor: grab;
+  }
+  .cs-scroller__rail[data-dragging="true"] .cs-scroller__thumb {
+    cursor: grabbing;
+  }
+  .cs-scroller__btns {
+    display: flex;
+    gap: 10px;
+  }
+  .druid-root .cs-scroller__btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid color-mix(in srgb, var(--color-white) 40%, transparent);
+    background: transparent;
+    color: var(--color-white);
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      transform 160ms var(--ease-druid),
+      opacity 180ms ease;
+  }
+  .cs-scroller__btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  .druid-root .cs-scroller__btn[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .druid-root .cs-scroller__btn:not([aria-disabled="true"]):hover {
+      background: color-mix(in srgb, var(--color-white) 12%, transparent);
     }
   }
-  /* A phone: one column, the figure set inline under the summary. */
+  @media (prefers-reduced-motion: no-preference) {
+    .druid-root .cs-scroller__btn:not([aria-disabled="true"]):active {
+      transform: scale(0.97);
+    }
+  }
+  @media (max-width: 959px) {
+    .cs-scroller {
+      --gutter: 32px;
+    }
+  }
   @media (max-width: 639px) {
     .pf-block.cs-index {
-      padding-block: 64px 80px;
+      padding-block: 64px 72px;
     }
-    .druid-root .cs-row {
-      --row-pad: 16px;
-      grid-template-columns: minmax(0, 1fr) 22px;
-      gap: 10px 16px;
-      padding-block: 22px;
+    .cs-scroller {
+      --gutter: 16px;
     }
-    .cs-row__name {
-      grid-column: 1;
-      grid-row: 1;
+    .cs-slide {
+      width: min(82vw, 320px);
     }
-    .cs-row__arrow {
-      grid-column: 2;
-      grid-row: 1;
-      align-self: start;
-      margin-top: 6px;
+    .druid-root .cs-card {
+      min-height: 280px;
+      padding: 22px 20px 20px;
     }
-    .cs-row__slug {
-      grid-column: 1 / -1;
-      grid-row: 2;
-      font-size: 16px;
+  }
+  @media (forced-colors: active) {
+    .druid-root .cs-card {
+      border-color: CanvasText;
     }
-    .cs-row__figure {
-      grid-column: 1 / -1;
-      grid-row: 3;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 4px 10px;
-    }
-    .cs-row__value {
-      font-size: 20px;
+    .cs-scroller__thumb {
+      background: CanvasText;
     }
   }
 
@@ -3583,140 +4115,6 @@
     transform: scale(0.97);
   }
 
-  /* The projects on the portfolio page: each one straight on the canvas, its
-     words at the left and its picture fading in at the right. The whole entry
-     is one link, and the Index scrolls to it. */
-  .cs-studies {
-    overflow-x: clip;
-  }
-  .cs-entry-item {
-    scroll-margin-top: 100px;
-  }
-  .cs-cards {
-    display: grid;
-    gap: 56px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .druid-root .cs-entry {
-    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --wash-a: color-mix(in srgb, var(--color-gold-light) 24%, transparent);
-    --wash-b: color-mix(in srgb, var(--color-green-sage) 30%, transparent);
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-    align-items: center;
-    gap: 24px 48px;
-    min-height: 440px;
-    border-radius: 24px;
-    color: var(--text-strong);
-    text-decoration: none;
-  }
-  :root[data-theme="dark"] .druid-root .cs-entry {
-    --wash-a: color-mix(in srgb, var(--color-frame-red) 22%, transparent);
-    --wash-b: color-mix(in srgb, var(--color-green-dark) 90%, transparent);
-  }
-  /* A soft field of colour behind it, with no edge. */
-  .cs-entry::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -48px -8%;
-    pointer-events: none;
-    background:
-      radial-gradient(46% 58% at 74% 50%, var(--wash-a), transparent 72%),
-      radial-gradient(40% 56% at 16% 44%, var(--wash-b), transparent 72%);
-  }
-  .cs-entry__text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    padding-block: 8px;
-  }
-  .cs-entry__text .pf-skills {
-    margin-bottom: 4px;
-  }
-  .druid-root .cs-entry__title {
-    margin: 0;
-    font-size: clamp(48px, 6vw, 88px);
-    font-weight: 700;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-  }
-  .druid-root .cs-entry__slug {
-    margin: 0;
-    max-width: 40ch;
-    font-size: clamp(18px, 1.5vw, 21px);
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-  .druid-root .cs-entry__meta {
-    margin: 0;
-    color: var(--text-soft);
-  }
-  .cs-entry__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 10px;
-    font-family: var(--font-heading);
-    font-size: 19px;
-    line-height: 1.2;
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.22em;
-  }
-  .cs-entry__cta svg {
-    width: 20px;
-    height: 20px;
-    transition: transform 220ms var(--ease-out);
-  }
-  .cs-entry__art {
-    position: relative;
-    align-self: stretch;
-    min-height: 400px;
-  }
-  .cs-entry__img {
-    object-fit: cover;
-    -webkit-mask-image: radial-gradient(closest-side, black 62%, transparent);
-    mask-image: radial-gradient(closest-side, black 62%, transparent);
-  }
-  .cs-entry__rings {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(130%, 640px);
-    aspect-ratio: 1 / 1;
-    translate: -50% -50%;
-    color: var(--hero-name);
-    opacity: 0.3;
-  }
-  /* Padded to hold its shadow inside the mask, as on the case study's hero. */
-  .cs-entry__figure {
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    width: calc(min(48%, 220px) + 96px);
-    padding: 0 72px 0 24px;
-    translate: calc(-50% + 24px) 0;
-    perspective: var(--perspective);
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 94%);
-    mask-image: linear-gradient(to bottom, black 60%, transparent 94%);
-  }
-  .cs-entry__figure img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transform: rotateY(-18deg) rotateX(8deg) rotateZ(5deg);
-    transform-origin: 50% 20%;
-    filter: drop-shadow(18px 22px 26px color-mix(in srgb, var(--color-espresso) 38%, transparent));
-    transition: transform 240ms var(--ease-out);
-  }
-
   /* The Index on a project page lists pages, and ends with the way home. */
   .druid-index a[aria-current="page"]::before {
     content: "•";
@@ -3789,9 +4187,6 @@
     .cs-clip__link:hover svg {
       transform: translate(2px, -2px);
     }
-    .cs-entry:hover .cs-entry__cta {
-      text-decoration-thickness: 2.5px;
-    }
   }
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .cs-stop:hover .cs-disc {
@@ -3811,17 +4206,6 @@
     .cs-xchg[data-draw]:hover .cs-flow__track i {
       animation: cs-pulse-again 300ms cubic-bezier(0.45, 0, 0.3, 1) calc(var(--i, 0) * 120ms) 1 var(--dir, normal)
         both;
-    }
-    .cs-entry:hover .cs-entry__figure img,
-    .cs-entry:focus-visible .cs-entry__figure img {
-      transform: translateY(-14px) rotateY(-11deg) rotateX(5deg) rotateZ(3deg);
-    }
-    .cs-entry:active .cs-entry__figure img {
-      transform: translateY(-6px) rotateY(-14deg) rotateX(6deg) rotateZ(4deg);
-      transition-duration: 120ms;
-    }
-    .cs-entry:hover .cs-entry__cta svg {
-      transform: translateX(4px);
     }
   }
 
@@ -3890,15 +4274,6 @@
     }
     .cs-sizing {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .druid-root .cs-entry {
-      grid-template-columns: minmax(0, 1fr);
-      min-height: 0;
-    }
-    .cs-entry__art {
-      order: -1;
-      min-height: 0;
-      height: clamp(300px, 64vw, 420px);
     }
   }
   @media (max-width: 639px) {
@@ -4095,9 +4470,6 @@
     .cs-bars__track {
       grid-column: 1 / -1;
       grid-row: 2;
-    }
-    .cs-entry__figure {
-      width: calc(46% + 96px);
     }
     .cs-sheet__face {
       padding: 20px 18px;

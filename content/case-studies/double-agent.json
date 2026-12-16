@@ -1,0 +1,363 @@
+{
+  "slug": "double-agent",
+  "category": "project",
+  "order": 5,
+  "kind": "software",
+  "featured": true,
+  "title": "Double Agent",
+  "slugLine": "An interactive problem-solving game that teaches you how to work with AI.",
+  "tags": [
+    "Game design",
+    "AI literacy",
+    "Team of three"
+  ],
+  "hero": {
+    "image": {
+      "src": "/case-studies/double-agent/lobby.webp",
+      "alt": "The Double Agent lobby in the working build. Team Coral has four players and Team Teal two, with two open seats, under session code LUNCH-5980. The challenge module is The Lunch Line: Westbrook High, a fictional school of 1,400 students, throws away about a third of the food it serves. A notice says Team Teal has two fewer players and play continues once both teams acknowledge.",
+      "width": 1440,
+      "height": 900
+    },
+    "figure": null
+  },
+  "role": {
+    "title": "",
+    "sprint": "",
+    "summary": "",
+    "moves": []
+  },
+  "demo": {
+    "href": "https://double-agent.double-agent.workers.dev"
+  },
+  "timeline": {
+    "research": "",
+    "goals": "",
+    "design": "",
+    "results": ""
+  },
+  "research": {
+    "problem": "Educators are struggling to prepare students to thrive in a future with AI, because students ==don’t know how to work effectively with AI== **without relying on it for everything**.",
+    "stakeholders": [
+      {
+        "kind": "Player",
+        "name": "Students aged 14 and up",
+        "note": "High school and college students who want to learn how to use AI"
+      },
+      {
+        "kind": "Session admin",
+        "name": "Educators",
+        "note": "Who want to teach students to use AI without depending on it"
+      },
+      {
+        "kind": "Session admin",
+        "name": "Managers",
+        "note": "Who want new workers to use AI tools while keeping a high standard of work"
+      },
+      {
+        "kind": "Competitor",
+        "name": "AI learning platforms",
+        "note": "SchoolAI Spaces, MagicStudent, Khanmigo"
+      },
+      {
+        "kind": "Competitor",
+        "name": "AI literacy games",
+        "note": "Google AI Quests, Minecraft AI Foundations"
+      },
+      {
+        "kind": "Competitor",
+        "name": "Competitions",
+        "note": "Presidential AI Challenge"
+      }
+    ],
+    "painPoints": [
+      {
+        "label": "AI is banned at school",
+        "detail": "Max, 16, wants to get good with AI tools, but his school is very anti-AI, so he never learns how to use agentic tools properly."
+      },
+      {
+        "label": "Students lean on it",
+        "detail": "William, an educator, wants his students to learn how to use AI properly, but struggles to stop them from becoming reliant on it."
+      },
+      {
+        "label": "Sloppy work goes up",
+        "detail": "Shannon, a branch manager, has seen sloppy work rise since a new AI policy, and doesn’t know how to raise the bar without restricting AI use."
+      }
+    ],
+    "headlines": [
+      {
+        "figure": "70%",
+        "headline": "of U.S. teens use AI for schoolwork.",
+        "source": "Common Sense Media, survey of 1,017 teens aged 13–17",
+        "date": "Aug 2026"
+      },
+      {
+        "figure": "27%",
+        "headline": "say a teacher has ever talked with them about AI.",
+        "source": "Common Sense Media, same survey",
+        "date": "Aug 2026"
+      },
+      {
+        "figure": "−17%",
+        "headline": "on a later exam without AI, for high-school math students who practiced with a plain GPT-4 chat. A tutor with safeguards avoided most of the drop.",
+        "source": "Bastani et al., PNAS, field experiment with about 1,000 students",
+        "date": "2025"
+      },
+      {
+        "figure": "31%",
+        "headline": "less time high schoolers spent on math word problems AI can solve after ChatGPT’s release. Not less math practice overall.",
+        "source": "Rismanchian et al., preprint, 3.2M ALEKS interactions",
+        "date": "2026"
+      }
+    ]
+  },
+  "goals": {
+    "rows": [
+      {
+        "goal": "Conduct research and organize information effectively",
+        "target": "",
+        "kpi": "Sprint velocity during the game, and research ability in subjects like science and English"
+      },
+      {
+        "goal": "Synthesize information into insights without the help of AI",
+        "target": "",
+        "kpi": "Sprint velocity, and performance in subjects like math"
+      },
+      {
+        "goal": "Communicate arguments by verbal, written or visual means",
+        "target": "",
+        "kpi": "Educator surveys on strength of argument and collaboration, and final shareouts uploaded to social media"
+      },
+      {
+        "goal": "Know what they can do on their own and what to delegate",
+        "target": "",
+        "kpi": "Sprint velocity, educator surveys on effective AI use, and scores at the end"
+      }
+    ],
+    "insights": [
+      {
+        "insight": "No alternative combines all five",
+        "evidence": "Each alternative overlaps with part of Double Agent: team against team, drafting specialized agents, coordinating them, sources enforced by the system, and open-ended, rubric-scored work. None combines all five."
+      },
+      {
+        "insight": "Every rule practices a habit",
+        "evidence": "Narrow specialists teach choosing the right tool, limited agent access teaches prioritizing and delegating, and source-cited outputs teach checking where information came from."
+      }
+    ],
+    "report": null,
+    "roadmap": [
+      {
+        "when": "Working prototype",
+        "what": "Two teams joining with a session code, one preloaded challenge module, a small working agent roster, restricted information access, one shared team workspace, timed play and submission, and rubric-based evaluation with a winner"
+      },
+      {
+        "when": "Full product vision",
+        "what": "The complete agent roster and advanced draft, Nemesis abilities, five integrated workspace tools, many modules plus module authoring, a Futures Narrative with richer analytics, and organization-level administration"
+      }
+    ]
+  },
+  "design": {
+    "lead": "A cooperative, competitive problem-solving game for ages 14 and up: players cooperate with their teammates to compete against another team. Both teams tackle the same challenge with a ==small set of narrow AI specialists==, and **the team, not the agent, makes the call**.",
+    "blocks": [
+      {
+        "type": "statement",
+        "title": "Value proposition",
+        "clauses": [
+          {
+            "label": "What",
+            "text": "a challenge-based learning framework in the style of an interactive classroom game"
+          },
+          {
+            "label": "Who",
+            "text": "for learners aged 14 and up who want to learn how to use AI, and the educators and managers who want to teach them effectively"
+          },
+          {
+            "label": "So what",
+            "text": "so that they are able to work with AI, and teach others to, without depending on it"
+          },
+          {
+            "label": "How",
+            "text": "a controlled problem-solving environment where students work with specialized AI agents that can only use information from the challenge module or the players"
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "A match at a glance",
+        "rowHeader": "",
+        "columns": [
+          {
+            "label": "Count"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Players per team, working together",
+            "cells": ["1–4"]
+          },
+          {
+            "label": "AI agents per team: one you pick, one the rival assigns to you",
+            "cells": ["2"]
+          },
+          {
+            "label": "Minutes, timed challenge",
+            "cells": ["60"]
+          },
+          {
+            "label": "Shared challenge, with many possible solutions and formats",
+            "cells": ["1"]
+          }
+        ],
+        "numeric": true
+      },
+      {
+        "type": "steps",
+        "title": "A match, played",
+        "items": [
+          {
+            "title": "The challenge",
+            "body": "Both teams get the same brief and evidence pack. Some evidence conflicts, and one source is unreliable on purpose."
+          },
+          {
+            "title": "The draft",
+            "body": "Teams ban, pick their own agent, then assign each other an agent."
+          },
+          {
+            "title": "The work",
+            "body": "Players direct agents, compare what they return and make the call. Agents cite module sources."
+          },
+          {
+            "title": "The result",
+            "body": "Teams submit different solutions. Each is scored criterion by criterion, then receives a Futures Narrative."
+          }
+        ]
+      },
+      {
+        "type": "figure",
+        "title": "Inside a match: agent interaction (concept mockup)",
+        "image": {
+          "src": "/case-studies/double-agent/agent-interaction.webp",
+          "alt": "A concept mockup of a match at stage 4 of 7, Solve, with 27:40 left. At the left, the module’s evidence: a challenge brief, a waste audit, a student survey and a zero-waste blog. In the middle, the team’s plan for The Lunch Line, with step 3 revised after the Bookworm’s answer: let students choose their sides and pilot it on short-lunch days with one grade. At the right, a player asks the Bookworm whether the survey or the audit is right; its source-backed answer says veg sides are the most-wasted item, mostly on 20-minute lunch days, cites audit rows 12 to 40 and survey question 4, and notes that lunch length by grade is not in the module.",
+          "width": 2311,
+          "height": 809
+        }
+      },
+      {
+        "type": "list",
+        "title": "Agents for your team (14 of them)",
+        "items": [
+          "Bookworm: a knowledge base and research tool. Limit: can only respond in chat text.",
+          "Chief Science Officer: evaluates scientific accuracy. Limit: insights only up to the undergraduate level.",
+          "Factcheck: corrects misinformation and detects hallucinations. Limit: does not help in any other capacity.",
+          "Mr Data: analyses raw data and creates charts, figures and trends. Limit: cannot draw conclusions from data.",
+          "Pandora’s Box: gives you 100 ideas to choose from.",
+          "Critic: outlines everything that is wrong with the incumbent solution and yours. Limit: does not ship its suggested improvements.",
+          "Changeling: analyzes specific stakeholders, for user research and personas.",
+          "Network: writes code in Python, TypeScript, React and JavaScript. Limit: no taste for frontend.",
+          "Designer: turns text, sketches or wireframes into living designs. Limit: needs very specific instructions.",
+          "Ghostwriter: writes design briefs, product documents and presentation copy. Limit: writing only.",
+          "Director: creates visual storyboards to communicate concepts. Limit: only 3 uses.",
+          "Shark: estimates market size and value and drafts P/L sheets. Limit: business insights only.",
+          "Earworm: creates marketing campaigns and drafts social media and ad scripts. Limit: marketing only.",
+          "Logistician: evaluates the logistics of a plan and debunks features that are out of scope."
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Agents against the other team (6 of them)",
+        "items": [
+          "Propagandist: puts pieces of misinformation into the opposing team’s agent.",
+          "Virus: conducts one prompt injection on an enemy agent, which can be removed if noticed.",
+          "Bloater: makes the opposing team’s agents run significantly slower, for 15 minutes.",
+          "Spy: reports on the other team’s idea, planned features and potential pitfalls. Once per game.",
+          "Gust of Wind: reshuffles the enemy team’s workspace into random spots.",
+          "Freeze: disables one of the enemy’s agents for 5 minutes."
+        ],
+        "note": "Admins can disable adversarial agents for games."
+      },
+      {
+        "type": "list",
+        "title": "Information rules",
+        "items": [
+          "No agent can search the web. Every answer has to come from the challenge module or from the team.",
+          "Agents can reason, organize, calculate and generate, but every factual claim must come from the module or the players.",
+          "Sourced facts are kept apart from interpretation, and missing information and uncertainty are named.",
+          "Permissions are enforced by the platform, not just by prompts, and instructions hidden in uploads can’t override an agent’s rules."
+        ]
+      }
+    ]
+  },
+  "results": {
+    "lead": "Double Agent is ==live right now==: open the link, host a match and share the session code, then draft your agents and play. The working build runs The Lunch Line, a sample challenge to cut food waste at a fictional high school cafeteria.",
+    "blocks": [
+      {
+        "type": "table",
+        "title": "Competitive landscape",
+        "rowHeader": "",
+        "columns": [
+          {
+            "label": "Team vs team"
+          },
+          {
+            "label": "Students draft specialized agents"
+          },
+          {
+            "label": "Students coordinate the agents"
+          },
+          {
+            "label": "Sources enforced by the system"
+          },
+          {
+            "label": "Open-ended, rubric-scored"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Double Agent (product vision)",
+            "cells": ["Planned", "Planned", "Planned", "Planned", "Planned"]
+          },
+          {
+            "label": "SchoolAI Spaces",
+            "cells": ["no", "No, teacher builds each Space", "no", "Teacher-configured", "Varies by Space"]
+          },
+          {
+            "label": "MagicStudent",
+            "cells": ["no", "No, teacher picks tools", "no", "Teacher-configured", "Varies by tool"]
+          },
+          {
+            "label": "Khanmigo",
+            "cells": ["no", "no", "no", "Anchored on Khan content", "No, tutoring"]
+          },
+          {
+            "label": "Google AI Quests (ages 11–14)",
+            "cells": ["no", "no", "no", "n/a, simulated AI", "No, guided quests"]
+          },
+          {
+            "label": "Minecraft AI Foundations",
+            "cells": ["no", "no", "no", "n/a", "No, guided lessons"]
+          },
+          {
+            "label": "Presidential AI Challenge",
+            "cells": ["Yes, judged", "No, any tools", "Open-ended", "no", "Yes, judged proposals"]
+          }
+        ],
+        "note": "Planned: Double Agent’s product vision, not yet built. Researched November 2026 from public product pages and coverage."
+      },
+      {
+        "type": "list",
+        "title": "How success is measured",
+        "items": [
+          "Post-match analytics: the game-over screen shows each team how it played, with prompts, sources cited, sabotage caught, and who contributed what.",
+          "In the backend: player performance data is collected and used internally to gauge success against the criteria."
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Said plainly",
+        "items": [
+          "The agent interaction screen is a concept mockup, not a working build.",
+          "How criteria combine into a winner is still being calibrated."
+        ]
+      }
+    ]
+  }
+}

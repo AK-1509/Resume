@@ -1,0 +1,378 @@
+{
+  "slug": "gguni",
+  "category": "project",
+  "order": 11,
+  "kind": "business",
+  "title": "GGUni",
+  "slugLine": "A season pass for college esports: fans earn rewards for showing up, sponsors pay for the pass, and the team gets funded.",
+  "tags": [
+    "Venture pitch",
+    "Business model",
+    "Team of four"
+  ],
+  "hero": {
+    "image": {
+      "src": "/case-studies/gguni/fan-dashboard.webp",
+      "alt": "The GGUni fan dashboard in the live demo. The Fall 2026 Battlepass for USC Esports shows tier 12, 280 XP to the next tier and 12,720 XP earned. Beside it, a reward spotlight offers a Trojan rally emote, ready to claim.",
+      "width": 2400,
+      "height": 883
+    },
+    "figure": null
+  },
+  "role": {
+    "title": "",
+    "sprint": "",
+    "summary": "",
+    "moves": []
+  },
+  "demo": {
+    "href": "https://ggu-one.vercel.app/"
+  },
+  "timeline": {
+    "research": "",
+    "goals": "",
+    "design": "",
+    "results": ""
+  },
+  "research": {
+    "problem": "Support for esports in the US should start early, but ==college teams can’t afford to practice and close the gap==. **Fans already care. They just need a way in.**",
+    "stakeholders": [
+      {
+        "kind": "Customer",
+        "name": "The student fan",
+        "note": "A USC sophomore who plays League of Legends"
+      },
+      {
+        "kind": "Customer",
+        "name": "The team parent",
+        "note": "Parent of a varsity player"
+      },
+      {
+        "kind": "Customer",
+        "name": "The proud alum",
+        "note": "A USC grad from the varsity team"
+      },
+      {
+        "kind": "Partner",
+        "name": "Sponsors",
+        "note": "Presenting, reward and local partners, at $500 to $8K a season"
+      },
+      {
+        "kind": "Partner",
+        "name": "USC Esports",
+        "note": "The beachhead school and its team"
+      },
+      {
+        "kind": "Partner",
+        "name": "Overwolf and streamers",
+        "note": "Distribution through Overwolf; SC Live and local Twitch streamers for marketing"
+      },
+      {
+        "kind": "Competitor",
+        "name": "Fan and gameplay reward apps",
+        "note": "Fanbase by XBorg, DevourPlay, Buff"
+      }
+    ],
+    "painPoints": [
+      {
+        "label": "Hard to keep up",
+        "detail": "Schedules, streams and results for esports games are scattered across social media, making matches easy to miss."
+      },
+      {
+        "label": "No clear way to contribute",
+        "detail": "Alex, a proud alum, gives to football every year but can’t find a straightforward way to back the esports team."
+      },
+      {
+        "label": "Disconnected from the team",
+        "detail": "Since graduating, Alex has fewer opportunities to connect with players and fellow fans."
+      }
+    ],
+    "headlines": [
+      {
+        "figure": "0",
+        "headline": "North American teams made it past the Swiss stage at League of Legends Worlds 2025.",
+        "source": "Leaguepedia"
+      },
+      {
+        "figure": "$211K",
+        "headline": "is the median yearly budget of a college esports program.",
+        "source": "EdTech Magazine",
+        "date": "2026"
+      },
+      {
+        "figure": "$8K",
+        "headline": "is the most a USC club can get from student government per year.",
+        "source": "USC Undergraduate Student Government"
+      }
+    ]
+  },
+  "goals": {
+    "rows": [],
+    "insights": [
+      {
+        "insight": "Strength: schools are the edge",
+        "evidence": "No rival we compared partners with schools, at about 70% gross margin."
+      },
+      {
+        "insight": "Weakness: sponsor sales are the risk",
+        "evidence": "A small audience per school, and sponsors must be resold every season."
+      },
+      {
+        "insight": "Opportunity: the programs already exist",
+        "evidence": "680+ college programs, and all 18 Big Ten schools already compete together."
+      },
+      {
+        "insight": "Threat: bigger apps and school rules",
+        "evidence": "Bigger fan apps could add college esports, and schools may block sponsors."
+      }
+    ],
+    "report": null,
+    "roadmap": [
+      {
+        "when": "Fall 2027",
+        "what": "USC pilot"
+      },
+      {
+        "when": "2028",
+        "what": "3 schools"
+      },
+      {
+        "when": "2029",
+        "what": "6 schools"
+      },
+      {
+        "when": "2030",
+        "what": "18 schools, and break-even on $433K revenue"
+      }
+    ]
+  },
+  "design": {
+    "lead": "GGUni is a free season pass that rewards fans for watching, predicting and showing up, paid for by sponsors. It sits in the middle: ==fan activity becomes proof that sponsors pay for==, and **25% of every sponsor dollar goes to the team**.",
+    "blocks": [
+      {
+        "type": "exchange",
+        "title": "Visual value proposition",
+        "left": {
+          "name": "Fans",
+          "sub": "Students · parents · alumni",
+          "listLabel": "They get",
+          "items": [
+            "A free pass",
+            "Signed gear, emotes and meeting the players",
+            "One place to follow the team"
+          ]
+        },
+        "hub": {
+          "name": "GGUni",
+          "sub": "A season pass, built with the school",
+          "listLabel": "What it does",
+          "items": [
+            "Match alerts and a game-day hub",
+            "XP for watching, predicting and attending",
+            "25% of sponsor money to the team"
+          ]
+        },
+        "right": {
+          "name": "Sponsors",
+          "sub": "Presenting · reward · local partners",
+          "listLabel": "They get",
+          "items": [
+            "Reach with engaged student fans",
+            "Proof of attention, not ad views"
+          ]
+        },
+        "flows": {
+          "leftToHub": "watching, predictions, attendance",
+          "hubToRight": "XP as proof of attention",
+          "rightToHub": "$500–$8K a season",
+          "hubToLeft": "perks and rewards"
+        },
+        "caption": "Fans show up, sponsors pay, the team gets funded."
+      },
+      {
+        "type": "steps",
+        "title": "How the season pass works",
+        "items": [
+          {
+            "title": "Rookie",
+            "body": "Join your school’s pass for free and start earning points."
+          },
+          {
+            "title": "Varsity",
+            "body": "Keep participating to unlock more rewards."
+          },
+          {
+            "title": "MVP",
+            "body": "Reach the top tier for exclusive team perks."
+          }
+        ]
+      },
+      {
+        "type": "statement",
+        "title": "Positioning",
+        "clauses": [
+          {
+            "label": "For",
+            "text": "college esports fans"
+          },
+          {
+            "label": "Who",
+            "text": "want to back their team but have no easy way to follow or fund it,"
+          },
+          {
+            "label": "GGUni is",
+            "text": "a free season pass"
+          },
+          {
+            "label": "That",
+            "text": "rewards fans for watching, predicting and showing up, paid for by sponsors."
+          },
+          {
+            "label": "Unlike",
+            "text": "Buff, DevourPlay and Fanbase, which reward gameplay or fandom but never partner with a school,"
+          },
+          {
+            "label": "GGUni",
+            "text": "partners with the school, so every fan’s season sends sponsor money to their own team."
+          }
+        ]
+      },
+      {
+        "type": "table",
+        "title": "No competitor partners with college programs",
+        "rowHeader": "",
+        "columns": [
+          {
+            "label": "GGUni",
+            "highlight": true
+          },
+          {
+            "label": "DevourPlay"
+          },
+          {
+            "label": "Fanbase"
+          },
+          {
+            "label": "Buff"
+          }
+        ],
+        "rows": [
+          {
+            "label": "Gameplay tracking and rewards",
+            "cells": ["yes", "yes", "yes", "yes"]
+          },
+          {
+            "label": "Fan engagement and team loyalty",
+            "cells": ["yes", "no", "yes", "no"]
+          },
+          {
+            "label": "Competitive community features",
+            "cells": ["yes", "yes", "yes", "no"]
+          },
+          {
+            "label": "Collegiate partnership",
+            "cells": ["yes", "no", "no", "no"]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Go-to-market: start at USC, grow where fans already are",
+        "items": [
+          "Beachhead, USC Esports: tabling outside the gates, social media and “fund-ragers,” our fundraiser parties, win our first fans.",
+          "Distribution, Overwolf: many esports fans already run an Overwolf app, so installing GGUni takes one click.",
+          "Marketing, streamers: SC Live, USC’s streaming club, and local Twitch streamers spread the word to fans who already watch."
+        ]
+      }
+    ]
+  },
+  "results": {
+    "lead": "A focused wedge into college esports, sized around the programs that can distribute the pass and activate campus sponsors. **$150K builds the app and signs the first sponsors**, with break-even in 2030 on ==$433K revenue==.",
+    "blocks": [
+      {
+        "type": "sizing",
+        "title": "Market sizing",
+        "rings": [
+          {
+            "name": "TAM",
+            "value": "$21.8M",
+            "label": "per year",
+            "note": "680+ college esports programs in North America (SHI, 2026)"
+          },
+          {
+            "name": "SAM",
+            "value": "$577K",
+            "label": "per year",
+            "note": "The 18 Big Esports Conference schools, the initial conference-led sales segment"
+          },
+          {
+            "name": "SOM",
+            "value": "$192K",
+            "label": "per year",
+            "note": "6 partner schools by Year 3 (2029), pro forma plan at full price"
+          }
+        ],
+        "note": "All figures at $32K per school per year: $27K from sponsors and $5K from fan extras. The pro forma books $132K in 2029 while schools ramp up."
+      },
+      {
+        "type": "bars",
+        "title": "Two ways to earn: sponsorships and fan extras",
+        "lead": "Sponsors pay for the free pass and bring in about 70% of revenue. Fans pay only for extras.",
+        "items": [
+          {
+            "label": "Sponsors: presenting partner",
+            "value": "$8K",
+            "share": 33
+          },
+          {
+            "label": "Sponsors: reward partners",
+            "value": "$6K",
+            "share": 25
+          },
+          {
+            "label": "Sponsors: local partners",
+            "value": "$3K",
+            "share": 13
+          },
+          {
+            "label": "Fans: Gold Track",
+            "value": "$3K",
+            "share": 13
+          },
+          {
+            "label": "Fans: experiences",
+            "value": "$2.5K",
+            "share": 10
+          },
+          {
+            "label": "Fans: merch",
+            "value": "$1.5K",
+            "share": 6
+          }
+        ],
+        "note": "Season 1 estimate at USC: $17K from sponsors and $7K from fans, with 6 local partners, 3 reward partners, 1 presenting partner, 300 Gold Track fans and 4 watch parties of 50 seats."
+      },
+      {
+        "type": "bars",
+        "title": "Use of funds: $150K",
+        "items": [
+          {
+            "label": "Product build: the app, season pass and watch-time checks",
+            "value": "$60K",
+            "share": 40
+          },
+          {
+            "label": "Sales and growth: sponsor sales and USC launch events",
+            "value": "$52.5K",
+            "share": 35
+          },
+          {
+            "label": "Operations: servers, rewards and legal review",
+            "value": "$37.5K",
+            "share": 25
+          }
+        ]
+      }
+    ]
+  }
+}

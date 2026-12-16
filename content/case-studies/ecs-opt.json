@@ -1,7 +1,9 @@
 {
   "slug": "ecs-opt",
   "category": "project",
-  "order": 7,
+  "order": 2,
+  "kind": "health",
+  "featured": true,
   "title": "ECS-Opt",
   "slugLine": "I built a pipeline that designs analogs of THC, docks them into the CB1 and CB2 cannabinoid receptors and ranks them for PBPK modelling and the bench.",
   "tags": [

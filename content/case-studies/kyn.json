@@ -1,7 +1,8 @@
 {
   "slug": "kyn",
   "category": "project",
-  "order": 8,
+  "order": 10,
+  "kind": "business",
   "title": "KYN",
   "slugLine": "A sponsor valuation tool that tells creators what a sponsorship is worth before they accept it.",
   "tags": [
@@ -29,7 +30,9 @@
       "Designed an agentic MVP pipeline leveraging 5 open-source datasets, **reducing projected development costs by 80%**"
     ]
   },
-  "demo": null,
+  "demo": {
+    "href": "https://kyn.double-agent.workers.dev"
+  },
   "timeline": {
     "research": "",
     "goals": "",
@@ -226,7 +229,7 @@
     ]
   },
   "results": {
-    "lead": "KYN’s valuation engine projects a **35% rise in repeat sponsorship rates**, and its Bayesian conversion model cut ==simulated forecasting errors by 28%==.",
+    "lead": "KYN is live: it reads a channel, scores 144 sponsor programs against its audience and forecasts what each one would earn. Its valuation engine projects a **35% rise in repeat sponsorship rates**, and its Bayesian conversion model cut ==simulated forecasting errors by 28%==.",
     "blocks": [
       {
         "type": "figure",
@@ -240,10 +243,27 @@
       },
       {
         "type": "list",
+        "title": "Live today",
+        "items": [
+          "Aggregates account data: pulls in channel analytics (CSV, manual entry or YouTube) and classifies every video by niche and topic.",
+          "Predicts high-value sponsors: scores 144 sponsor programs against that audience and forecasts sales and earnings for each one.",
+          "Tracks deals and results: an outreach pipeline and campaign tracking. Real results recalibrate future forecasts."
+        ]
+      },
+      {
+        "type": "list",
+        "title": "Planned next",
+        "items": [
+          "Improve model data with existing users: pool opted-in campaign results across creators, so every forecast learns from more than one channel.",
+          "A weighted CPM model by niche: acquire paid datasets on sponsorship rates and build a CPM model for each niche, weighted by each source’s sample size and reliability."
+        ]
+      },
+      {
+        "type": "list",
         "title": "Said plainly",
         "items": [
           "The 35%, 28% and 80% figures are projections and simulations, not results from live campaigns.",
-          "The walkthrough is a static prototype: its channel metrics, fit scores and earnings are fictional examples."
+          "The walkthrough screens come from the demo workspace: their channel metrics, fit scores and earnings are fictional examples."
         ]
       }
     ]

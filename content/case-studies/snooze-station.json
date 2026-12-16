@@ -1,7 +1,9 @@
 {
   "slug": "snooze-station",
   "category": "project",
-  "order": 3,
+  "order": 4,
+  "kind": "health",
+  "featured": true,
   "title": "Snooze Station",
   "slugLine": "A highly compact Belkin device that supports quality sleep anywhere, anytime, with ambient light, calming sounds and multi-device MagSafe charging.",
   "tags": [
@@ -389,12 +391,12 @@
           {
             "label": "Transformation (SMT, assembly, test)",
             "value": "$1.95",
-            "share": 8.0
+            "share": 8
           },
           {
             "label": "Packaging",
             "value": "$1.23",
-            "share": 5.0
+            "share": 5
           },
           {
             "label": "Logistics",

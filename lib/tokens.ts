@@ -29,6 +29,9 @@ export const TOKENS = {
   "mauve-index": "#5E4054",
   error: "#8A3638",
   "error-light": "#F0BBB7",
+  ocean: "#2A7AB0",
+  leaf: "#9FD27F",
+  ember: "#D2483C",
 } as const;
 
 export type TokenName = keyof typeof TOKENS;

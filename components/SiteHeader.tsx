@@ -9,9 +9,10 @@ import { ExportButton } from "./ExportButton";
  * The glass header. It sits on a zero-height sticky rail, so the hero runs
  * underneath it and every section scrolls behind the frosted bar.
  *
- * On a project page ("case") the links lead back to the portfolio rather than
- * around it, and there is no export button: the export dialog lives on the
- * portfolio page only.
+ * On a project page ("case") and on /projects ("projects") the links lead
+ * back to the portfolio rather than around it, Projects goes to /projects,
+ * and there is no export button: the export dialog lives on the portfolio
+ * page only.
  *
  * On a phone the bar is one row: the name, the actions and a menu button that
  * opens the links underneath. The links are the same `<nav>` at every width;
@@ -25,7 +26,7 @@ export function SiteHeader({
   caseStudies = true,
 }: {
   name: string;
-  variant?: "home" | "case";
+  variant?: "home" | "case" | "projects";
   /** Whether the portfolio has a projects section to link to. */
   projects?: boolean;
   /** Whether the portfolio has a case-studies section to link to. */
@@ -48,8 +49,17 @@ export function SiteHeader({
 
   return (
     <>
-      <a className="druid-skip druid-button" href={home ? (projects ? "#projects" : "#contact") : "#case"}>
-        {home ? (projects ? "Skip to the projects" : "Skip to contact") : "Skip to the project"}
+      <a
+        className="druid-skip druid-button"
+        href={home ? (projects ? "#projects" : "#contact") : variant === "projects" ? "#all" : "#case"}
+      >
+        {home
+          ? projects
+            ? "Skip to the projects"
+            : "Skip to contact"
+          : variant === "projects"
+            ? "Skip to the projects"
+            : "Skip to the project"}
       </a>
       <div className="pf-header-wrap">
         <header className="pf-header">
@@ -90,7 +100,9 @@ export function SiteHeader({
                   </>
                 ) : (
                   <>
-                    <Link href="/#projects">Projects</Link>
+                    <Link href="/projects" aria-current={variant === "projects" ? "page" : undefined}>
+                      Projects
+                    </Link>
                     <Link href="/#case-studies">Case studies</Link>
                     <Link href="/#contact">Contact</Link>
                   </>

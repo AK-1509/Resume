@@ -1,7 +1,8 @@
 {
   "slug": "tunity",
   "category": "project",
-  "order": 6,
+  "order": 9,
+  "kind": "business",
   "title": "Tunity",
   "slugLine": "A blockchain-backed music rights and AI-licensing platform that pays artists every time AI uses their music.",
   "tags": [

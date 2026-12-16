@@ -12,22 +12,28 @@ import { pageEntries, resumeEntries } from "@/lib/export";
 import { resume } from "@/lib/resume";
 import { portfolio } from "@/lib/portfolio";
 
+/** How many projects the portfolio shows when none is marked `featured`. */
+const TOP_PROJECTS = 5;
+
 /**
  * The portfolio, on a glassy gradient canvas: the hero on the first screen,
- * then the projects (the work built, one large entry each), then the case
- * studies (analysis for real companies, a ledger on a brown band), then
- * contact and languages. The Index is docked on the right edge and jumps to
- * any entry in either section.
+ * then the top projects (liquid-glass cards tinted by kind, and the way to
+ * every project on /projects), then the case studies (a strip that scrolls
+ * sideways on a brown band), then contact and languages. The Index is docked
+ * on the right edge and jumps to any entry in either section.
  */
 export default function Home() {
   const { profile, languages } = resume;
   const all = caseStudies();
-  const projects = all
-    .filter((s) => s.category === "project")
-    .map(({ slug, title, slugLine, tags, hero, role }) => ({ slug, title, slugLine, tags, hero, role }));
+  const allProjects = all.filter((s) => s.category === "project");
+  // The top projects. Every project is on /projects.
+  const marked = allProjects.filter((s) => s.featured);
+  const projects = (marked.length > 0 ? marked : allProjects.slice(0, TOP_PROJECTS)).map(
+    ({ slug, title, slugLine, tags, hero, role, kind }) => ({ slug, title, slugLine, tags, hero, role, kind }),
+  );
   const studies = all
     .filter((s) => s.category === "case-study")
-    .map(({ slug, title, slugLine, tags, keyFigure }) => ({ slug, title, slugLine, tags, keyFigure }));
+    .map(({ slug, title, slugLine, tags }) => ({ slug, title, slugLine, tags }));
 
   // Everything the site holds that the PDF can carry: resume.json's entries,
   // then every project page and case study that is not already one of them.
@@ -36,6 +42,9 @@ export default function Home() {
 
   const index = [
     ...projects.map((s) => ({ id: entryAnchor("project", s.slug), label: s.title, group: CATEGORY_LABELS.project })),
+    ...(allProjects.length > projects.length
+      ? [{ id: "all-projects-page", label: "All projects", href: "/projects", group: CATEGORY_LABELS.project }]
+      : []),
     ...studies.map((s) => ({
       id: entryAnchor("case-study", s.slug),
       label: s.title,
@@ -60,7 +69,7 @@ export default function Home() {
             sub={portfolio.hero.sub}
             credentials={portfolio.hero.credentials}
           />
-          <CaseStudyCards studies={projects} />
+          <CaseStudyCards studies={projects} total={allProjects.length} />
           <CaseStudyIndex studies={studies} />
         </main>
 

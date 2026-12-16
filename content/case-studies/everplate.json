@@ -1,7 +1,8 @@
 {
   "slug": "everplate",
   "category": "project",
-  "order": 5,
+  "order": 8,
+  "kind": "health",
   "title": "Everplate",
   "slugLine": "Meals tuned to your health data: an adaptive nutrition platform that turns wearable data into a meal plan and delivers the meals.",
   "tags": [
