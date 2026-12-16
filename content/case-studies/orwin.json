@@ -13,10 +13,10 @@
   ],
   "hero": {
     "image": {
-      "src": "/case-studies/orwin/board-wide.webp",
-      "alt": "The Orwin board in dark mode: five columns from Backlog to Done, with cards such as a Stripe webhook story marked Passing in Done.",
-      "width": 2202,
-      "height": 880
+      "src": "/case-studies/orwin/logo.webp",
+      "alt": "The Orwin logo: a glowing core circled by two crossing orbits, beside the Orwin wordmark, on black.",
+      "width": 2400,
+      "height": 960
     },
     "figure": null
   },

@@ -10,13 +10,13 @@
     "Product direction"
   ],
   "hero": {
-    "image": null,
-    "figure": {
-      "src": "/case-studies/sunfish/mascot.webp",
-      "alt": "The Sunfish mascot: a round orange sunfish with red spots, drawn in profile.",
-      "width": 640,
-      "height": 805
-    }
+    "image": {
+      "src": "/case-studies/sunfish/scraper-shield.webp",
+      "alt": "The Sunfish landing-page illustration: at sunset an artist draws at a desk while a grey, angular scraper shark lunges at a small red sunfish and bites into the teal shield around it.",
+      "width": 2880,
+      "height": 1280
+    },
+    "figure": null
   },
   "role": {
     "title": "",
