@@ -21,7 +21,7 @@
     "figure": null
   },
   "role": {
-    "title": "",
+    "title": "Product Lead",
     "sprint": "",
     "summary": "",
     "moves": []
@@ -192,19 +192,27 @@
         "rows": [
           {
             "label": "Players per team, working together",
-            "cells": ["1–4"]
+            "cells": [
+              "1–4"
+            ]
           },
           {
             "label": "AI agents per team: one you pick, one the rival assigns to you",
-            "cells": ["2"]
+            "cells": [
+              "2"
+            ]
           },
           {
             "label": "Minutes, timed challenge",
-            "cells": ["60"]
+            "cells": [
+              "60"
+            ]
           },
           {
             "label": "Shared challenge, with many possible solutions and formats",
-            "cells": ["1"]
+            "cells": [
+              "1"
+            ]
           }
         ],
         "numeric": true
@@ -313,31 +321,73 @@
         "rows": [
           {
             "label": "Double Agent (product vision)",
-            "cells": ["Planned", "Planned", "Planned", "Planned", "Planned"]
+            "cells": [
+              "Planned",
+              "Planned",
+              "Planned",
+              "Planned",
+              "Planned"
+            ]
           },
           {
             "label": "SchoolAI Spaces",
-            "cells": ["no", "No, teacher builds each Space", "no", "Teacher-configured", "Varies by Space"]
+            "cells": [
+              "no",
+              "No, teacher builds each Space",
+              "no",
+              "Teacher-configured",
+              "Varies by Space"
+            ]
           },
           {
             "label": "MagicStudent",
-            "cells": ["no", "No, teacher picks tools", "no", "Teacher-configured", "Varies by tool"]
+            "cells": [
+              "no",
+              "No, teacher picks tools",
+              "no",
+              "Teacher-configured",
+              "Varies by tool"
+            ]
           },
           {
             "label": "Khanmigo",
-            "cells": ["no", "no", "no", "Anchored on Khan content", "No, tutoring"]
+            "cells": [
+              "no",
+              "no",
+              "no",
+              "Anchored on Khan content",
+              "No, tutoring"
+            ]
           },
           {
             "label": "Google AI Quests (ages 11–14)",
-            "cells": ["no", "no", "no", "n/a, simulated AI", "No, guided quests"]
+            "cells": [
+              "no",
+              "no",
+              "no",
+              "n/a, simulated AI",
+              "No, guided quests"
+            ]
           },
           {
             "label": "Minecraft AI Foundations",
-            "cells": ["no", "no", "no", "n/a", "No, guided lessons"]
+            "cells": [
+              "no",
+              "no",
+              "no",
+              "n/a",
+              "No, guided lessons"
+            ]
           },
           {
             "label": "Presidential AI Challenge",
-            "cells": ["Yes, judged", "No, any tools", "Open-ended", "no", "Yes, judged proposals"]
+            "cells": [
+              "Yes, judged",
+              "No, any tools",
+              "Open-ended",
+              "no",
+              "Yes, judged proposals"
+            ]
           }
         ],
         "note": "Planned: Double Agent’s product vision, not yet built. Researched November 2026 from public product pages and coverage."

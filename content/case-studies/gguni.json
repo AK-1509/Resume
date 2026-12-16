@@ -20,7 +20,7 @@
     "figure": null
   },
   "role": {
-    "title": "",
+    "title": "Product Lead",
     "sprint": "",
     "summary": "",
     "moves": []
@@ -259,19 +259,39 @@
         "rows": [
           {
             "label": "Gameplay tracking and rewards",
-            "cells": ["yes", "yes", "yes", "yes"]
+            "cells": [
+              "yes",
+              "yes",
+              "yes",
+              "yes"
+            ]
           },
           {
             "label": "Fan engagement and team loyalty",
-            "cells": ["yes", "no", "yes", "no"]
+            "cells": [
+              "yes",
+              "no",
+              "yes",
+              "no"
+            ]
           },
           {
             "label": "Competitive community features",
-            "cells": ["yes", "yes", "yes", "no"]
+            "cells": [
+              "yes",
+              "yes",
+              "yes",
+              "no"
+            ]
           },
           {
             "label": "Collegiate partnership",
-            "cells": ["yes", "no", "no", "no"]
+            "cells": [
+              "yes",
+              "no",
+              "no",
+              "no"
+            ]
           }
         ]
       },
