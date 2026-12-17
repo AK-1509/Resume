@@ -77,6 +77,11 @@ async function main() {
     await page.keyboard.press("Tab");
     const el = await focused(page);
     if (el?.type !== "checkbox") continue;
+    // A setting such as "Degree, dates and GPA only" is not a line item.
+    const isOption = await page.evaluate(() =>
+      (document.activeElement as HTMLElement).hasAttribute("data-export-option"),
+    );
+    if (isOption) continue;
     const state = await page.evaluate(() => (document.activeElement as HTMLInputElement).checked);
     const index = await page.evaluate(() => {
       const boxes = [...document.querySelectorAll("dialog fieldset input[type=checkbox]:not([data-export-option])")];
