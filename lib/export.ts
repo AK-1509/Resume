@@ -76,14 +76,13 @@ export type ExportEntry = {
    *  is invented to fill the slot. */
   period: string;
   bullets: string[];
-  /** A plain line under the title, with no bullet mark. Empty when none. */
-  note: string;
   /**
-   * The entry cut down to its degree, school, dates and GPA, used in place of the full
-   * entry when the dialog's "degree, dates and GPA only" option is on. Only
-   * education entries have one.
+   * The entry cut down to its degree, school, dates and GPA, used in place of
+   * the full entry when the dialog's "degree, school, dates and GPA only"
+   * option is on. The GPA follows the school on the same line. Only education
+   * entries have one.
    */
-  brief: { title: string; organization: string; note: string } | null;
+  brief: { title: string; organization: string } | null;
   /** Whether the dialog ticks it at first. Only resume.json's own entries are,
    *  so the default export is still the one-page resume it always was. */
   defaultSelected: boolean;
@@ -116,13 +115,13 @@ export function resumeEntries(experiences: Experience[]): ExportEntry[] {
     location: e.location,
     period: formatDuration(e.startDate, e.endDate),
     bullets: e.responsibilities,
-    note: "",
     brief:
       e.type === "education"
         ? {
             title: abbreviateDegree(e.title),
-            organization: e.institution ?? e.organization,
-            note: e.gpa ? `GPA: ${e.gpa}` : "",
+            organization: [e.institution ?? e.organization, e.gpa ? `GPA: ${e.gpa}` : ""]
+              .filter(Boolean)
+              .join(" · "),
           }
         : null,
     defaultSelected: true,
@@ -153,7 +152,6 @@ export function pageEntries(pages: ExportPage[], existing: ExportEntry[]): Expor
         location: "",
         period: p.role.sprint,
         bullets: [p.slugLine, ...(moves.length > 0 ? moves : figure)],
-        note: "",
         brief: null,
         defaultSelected: false,
       };

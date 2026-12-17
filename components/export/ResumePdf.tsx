@@ -129,8 +129,6 @@ export function ResumePdf({ model, density }: { model: PrintModel; density: Dens
                   </View>
                 </View>
 
-                {entry.note ? <Text>{entry.note}</Text> : null}
-
                 {entry.bullets.length > 0 && (
                   <View style={styles.bullets}>
                     {entry.bullets.map((item) => (
