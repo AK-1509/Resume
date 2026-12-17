@@ -79,7 +79,7 @@ async function main() {
     if (el?.type !== "checkbox") continue;
     const state = await page.evaluate(() => (document.activeElement as HTMLInputElement).checked);
     const index = await page.evaluate(() => {
-      const boxes = [...document.querySelectorAll("dialog fieldset input[type=checkbox]")];
+      const boxes = [...document.querySelectorAll("dialog fieldset input[type=checkbox]:not([data-export-option])")];
       return boxes.indexOf(document.activeElement as HTMLInputElement);
     });
     if (index >= 2 && state) {
@@ -92,7 +92,7 @@ async function main() {
 
   const selected = await page.evaluate(
     () =>
-      [...document.querySelectorAll("dialog fieldset input[type=checkbox]")].filter(
+      [...document.querySelectorAll("dialog fieldset input[type=checkbox]:not([data-export-option])")].filter(
         (b) => (b as HTMLInputElement).checked,
       ).length,
   );

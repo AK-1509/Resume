@@ -10,11 +10,15 @@ function Checkbox({
   onChange,
   label,
   hint,
+  option = false,
 }: {
   checked: boolean;
   onChange: (next: boolean) => void;
   label: string;
   hint?: string;
+  /** A setting rather than a line item. Marked so the dev scripts, which count
+   *  line-item checkboxes by position, can skip it. */
+  option?: boolean;
 }) {
   return (
     <label className="flex cursor-pointer items-start gap-3 py-1">
@@ -22,6 +26,7 @@ function Checkbox({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
+        data-export-option={option || undefined}
         className="mt-[0.2rem] h-4 w-4 shrink-0 accent-action"
       />
       <span className="min-w-0">
@@ -40,6 +45,8 @@ export function SelectPane({
   selectedSkillIds,
   includeLanguages,
   hasLanguages,
+  briefEducation,
+  onToggleBriefEducation,
   onToggleExperience,
   onToggleSkill,
   onToggleLanguages,
@@ -50,6 +57,8 @@ export function SelectPane({
   selectedSkillIds: string[];
   includeLanguages: boolean;
   hasLanguages: boolean;
+  briefEducation: boolean;
+  onToggleBriefEducation: (next: boolean) => void;
   onToggleExperience: (id: string, next: boolean) => void;
   onToggleSkill: (id: string, next: boolean) => void;
   onToggleLanguages: (next: boolean) => void;
@@ -71,6 +80,17 @@ export function SelectPane({
                 hint={entry.period || undefined}
               />
             ))}
+            {type === "education" && (
+              <div className="mt-2 border-t border-rule pt-2">
+                <Checkbox
+                  option
+                  checked={briefEducation}
+                  onChange={onToggleBriefEducation}
+                  label="Degree, dates and GPA only"
+                  hint="Leaves out the school, location and bullets"
+                />
+              </div>
+            )}
           </fieldset>
         );
       })}

@@ -29,3 +29,34 @@ export function formatDuration(startDate: string, endDate: string | null): strin
   }
   return `${start.month} ${start.year} — ${end.month} ${end.year}`;
 }
+
+/** Degree names and their abbreviations, as printed on a short education line. */
+const DEGREE_ABBREVIATIONS: [name: string, short: string][] = [
+  ["Bachelor of Arts", "BA"],
+  ["Bachelor of Science", "BS"],
+  ["Bachelor of Fine Arts", "BFA"],
+  ["Master of Arts", "MA"],
+  ["Master of Science", "MS"],
+  ["Master of Fine Arts", "MFA"],
+  ["Master of Business Administration", "MBA"],
+  ["Doctor of Philosophy", "PhD"],
+];
+
+/**
+ * "Master of Science in Integrated Design" → "MS, Integrated Design".
+ *
+ * A display transform only, like formatDuration: resume.json keeps the
+ * degree as the user wrote it. A title that names no degree in the table is
+ * returned unchanged rather than guessed at.
+ */
+export function abbreviateDegree(title: string): string {
+  const trimmed = title.trim();
+  for (const [name, short] of DEGREE_ABBREVIATIONS) {
+    if (trimmed.toLowerCase() === name.toLowerCase()) return short;
+    const prefix = `${name} in `;
+    if (trimmed.toLowerCase().startsWith(prefix.toLowerCase())) {
+      return `${short}, ${trimmed.slice(prefix.length)}`;
+    }
+  }
+  return trimmed;
+}

@@ -109,6 +109,13 @@ export const ExperienceSchema = z.object({
   /** id of an item in THIS experience's gallery, or null for no thumbnail. */
   thumbnailId: slug("thumbnailId").nullable(),
   featured: z.boolean().optional(),
+  /** Education only: the grade point average exactly as the user typed it
+   *  ("3.74"). Omitted entirely when there isn't one. The export prints it
+   *  under the degree when education is cut down to degree, dates and GPA. */
+  gpa: z
+    .string()
+    .min(1, { error: `gpa cannot be an empty string. Omit the field entirely if there is no GPA.` })
+    .optional(),
 });
 export type Experience = z.infer<typeof ExperienceSchema>;
 
@@ -247,6 +254,14 @@ export const ResumeSchema = z
           `${where} sets thumbnailId to "${exp.thumbnailId}", which is not an id in its own gallery. Available ids: ${
             exp.gallery.length ? exp.gallery.map((g) => `"${g.id}"`).join(", ") : "(gallery is empty)"
           }. Set it to one of those, or to null.`,
+        );
+      }
+
+      // --- GPA belongs to education --------------------------------------
+      if (exp.gpa !== undefined && exp.type !== "education") {
+        issue(
+          ["experiences", i, "gpa"],
+          `${where} is a ${exp.type} entry with a gpa. Only education entries carry a GPA; remove the field.`,
         );
       }
 

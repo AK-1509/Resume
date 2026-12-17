@@ -73,7 +73,7 @@ async function main() {
   const keep = KEEP[CASE];
   if (keep !== null) {
     const boxes = page.locator(
-      "dialog[aria-labelledby='export-title'] fieldset input[type=checkbox]",
+      "dialog[aria-labelledby='export-title'] fieldset input[type=checkbox]:not([data-export-option])",
     );
     const n = await boxes.count();
     for (let i = keep; i < n; i++) {

@@ -60,6 +60,7 @@ location:         <city, region | Remote>
 link:             <https://… , or omit>
 start:            <YYYY-MM or "March 2021">
 end:              <YYYY-MM or "present">
+gpa:              <e.g. 3.74 — education only, or omit>
 summary:          <one paragraph, or omit>
 responsibilities:
 - <bullet>
@@ -72,6 +73,8 @@ thumbnail:        <filename, or omit>
 ```
 
 Missing `type`, `title`, `location`, or `start` → ask. Everything else may be omitted; write the empty value, don't invent one.
+
+`gpa` is the one exception to "write the empty value": with no GPA, omit the field entirely (validation rejects `""`), and never write it on a work or project entry. Transcribe it as typed — "3.7" stays "3.7", never "3.70".
 
 ### `/resume-edit <id>`
 

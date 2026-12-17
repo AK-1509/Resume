@@ -50,6 +50,7 @@ export function ExportDialog({
     order: experiences.filter((e) => e.defaultSelected).map((e) => e.id),
     skillIds: skills.map((s) => s.id),
     includeLanguages: languages.length > 0,
+    briefEducation: false,
   }));
 
   useEffect(() => {
@@ -224,6 +225,10 @@ export function ExportDialog({
               selectedSkillIds={selection.skillIds}
               includeLanguages={selection.includeLanguages}
               hasLanguages={languages.length > 0}
+              briefEducation={selection.briefEducation}
+              onToggleBriefEducation={(next) =>
+                setSelection((s) => ({ ...s, briefEducation: next }))
+              }
               onToggleExperience={toggleExperience}
               onToggleSkill={toggleSkill}
               onToggleLanguages={(next) =>

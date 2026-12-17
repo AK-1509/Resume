@@ -119,6 +119,8 @@ export const PrintLayout = forwardRef<
                 </div>
               </div>
 
+              {entry.note && <p style={{ margin: 0 }}>{entry.note}</p>}
+
               {entry.bullets.length > 0 && (
                 <ul
                   style={{

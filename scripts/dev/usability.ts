@@ -178,7 +178,7 @@ async function task5(page: Page) {
   await page.getByRole("button", { name: "Export resume" }).first().click();
   await page.waitForTimeout(500);
 
-  const boxes = page.locator("dialog[aria-labelledby='export-title'] fieldset input[type=checkbox]");
+  const boxes = page.locator("dialog[aria-labelledby='export-title'] fieldset input[type=checkbox]:not([data-export-option])");
   const n = await boxes.count();
   for (let i = 2; i < n; i++) {
     const box = boxes.nth(i);

@@ -1,4 +1,4 @@
-import { formatDuration } from "./format";
+import { abbreviateDegree, formatDuration } from "./format";
 import type { Experience, Profile, Skill } from "./schema";
 
 /* ---------------------------------------------------------------------------
@@ -76,6 +76,14 @@ export type ExportEntry = {
    *  is invented to fill the slot. */
   period: string;
   bullets: string[];
+  /** A plain line under the title, with no bullet mark. Empty when none. */
+  note: string;
+  /**
+   * The entry cut down to its degree, dates and GPA, used in place of the full
+   * entry when the dialog's "degree, dates and GPA only" option is on. Only
+   * education entries have one.
+   */
+  brief: { title: string; note: string } | null;
   /** Whether the dialog ticks it at first. Only resume.json's own entries are,
    *  so the default export is still the one-page resume it always was. */
   defaultSelected: boolean;
@@ -108,6 +116,11 @@ export function resumeEntries(experiences: Experience[]): ExportEntry[] {
     location: e.location,
     period: formatDuration(e.startDate, e.endDate),
     bullets: e.responsibilities,
+    note: "",
+    brief:
+      e.type === "education"
+        ? { title: abbreviateDegree(e.title), note: e.gpa ? `GPA: ${e.gpa}` : "" }
+        : null,
     defaultSelected: true,
   }));
 }
@@ -136,6 +149,8 @@ export function pageEntries(pages: ExportPage[], existing: ExportEntry[]): Expor
         location: "",
         period: p.role.sprint,
         bullets: [p.slugLine, ...(moves.length > 0 ? moves : figure)],
+        note: "",
+        brief: null,
         defaultSelected: false,
       };
     });
@@ -147,6 +162,9 @@ export type ExportSelection = {
   /** Skill ids to print on the Skills line. */
   skillIds: string[];
   includeLanguages: boolean;
+  /** Print each education entry as its degree, dates and GPA only: no
+   *  institution, location or bullets. */
+  briefEducation: boolean;
 };
 
 export type PrintModel = {
@@ -180,7 +198,12 @@ export function buildPrintModel(
   const byId = new Map(experiences.map((e) => [e.id, e]));
   const chosen = selection.order
     .map((id) => byId.get(id))
-    .filter((e): e is ExportEntry => Boolean(e));
+    .filter((e): e is ExportEntry => Boolean(e))
+    .map((e) =>
+      selection.briefEducation && e.brief
+        ? { ...e, ...e.brief, organization: "", location: "", bullets: [] }
+        : e,
+    );
 
   const groups = GROUP_ORDER.map((type) => ({
     heading: GROUP_HEADINGS[type],
