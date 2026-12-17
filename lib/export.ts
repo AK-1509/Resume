@@ -79,11 +79,11 @@ export type ExportEntry = {
   /** A plain line under the title, with no bullet mark. Empty when none. */
   note: string;
   /**
-   * The entry cut down to its degree, dates and GPA, used in place of the full
+   * The entry cut down to its degree, school, dates and GPA, used in place of the full
    * entry when the dialog's "degree, dates and GPA only" option is on. Only
    * education entries have one.
    */
-  brief: { title: string; note: string } | null;
+  brief: { title: string; organization: string; note: string } | null;
   /** Whether the dialog ticks it at first. Only resume.json's own entries are,
    *  so the default export is still the one-page resume it always was. */
   defaultSelected: boolean;
@@ -119,7 +119,11 @@ export function resumeEntries(experiences: Experience[]): ExportEntry[] {
     note: "",
     brief:
       e.type === "education"
-        ? { title: abbreviateDegree(e.title), note: e.gpa ? `GPA: ${e.gpa}` : "" }
+        ? {
+            title: abbreviateDegree(e.title),
+            organization: e.institution ?? e.organization,
+            note: e.gpa ? `GPA: ${e.gpa}` : "",
+          }
         : null,
     defaultSelected: true,
   }));
@@ -162,8 +166,8 @@ export type ExportSelection = {
   /** Skill ids to print on the Skills line. */
   skillIds: string[];
   includeLanguages: boolean;
-  /** Print each education entry as its degree, dates and GPA only: no
-   *  institution, location or bullets. */
+  /** Print each education entry as its degree, school, dates and GPA only:
+   *  no location or bullets. */
   briefEducation: boolean;
 };
 
@@ -201,7 +205,7 @@ export function buildPrintModel(
     .filter((e): e is ExportEntry => Boolean(e))
     .map((e) =>
       selection.briefEducation && e.brief
-        ? { ...e, ...e.brief, organization: "", location: "", bullets: [] }
+        ? { ...e, ...e.brief, location: "", bullets: [] }
         : e,
     );
 

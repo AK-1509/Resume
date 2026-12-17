@@ -86,8 +86,8 @@ export function SelectPane({
                   option
                   checked={briefEducation}
                   onChange={onToggleBriefEducation}
-                  label="Degree, dates and GPA only"
-                  hint="Leaves out the school, location and bullets"
+                  label="Degree, school, dates and GPA only"
+                  hint="Leaves out the location and bullets"
                 />
               </div>
             )}

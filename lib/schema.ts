@@ -116,6 +116,14 @@ export const ExperienceSchema = z.object({
     .string()
     .min(1, { error: `gpa cannot be an empty string. Omit the field entirely if there is no GPA.` })
     .optional(),
+  /** Education only: the institution's full name as the user typed it
+   *  ("University Of Southern California: Iovine and Young Academy"). The
+   *  export's short education line prints it in place of `organization`,
+   *  which stays the shorter form the full entry uses. Omitted when none. */
+  institution: z
+    .string()
+    .min(1, { error: `institution cannot be an empty string. Omit the field entirely if there isn't one.` })
+    .optional(),
 });
 export type Experience = z.infer<typeof ExperienceSchema>;
 
@@ -262,6 +270,13 @@ export const ResumeSchema = z
         issue(
           ["experiences", i, "gpa"],
           `${where} is a ${exp.type} entry with a gpa. Only education entries carry a GPA; remove the field.`,
+        );
+      }
+
+      if (exp.institution !== undefined && exp.type !== "education") {
+        issue(
+          ["experiences", i, "institution"],
+          `${where} is a ${exp.type} entry with an institution. Only education entries carry one; use organization instead.`,
         );
       }
 
